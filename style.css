@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d20">
+
+    <title>CLAN WAR — STANDOFF 2</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="topbar">
+    <a class="brand" href="#">
+        <span class="brand-mark">CW</span>
+
+        <span>
+            CLAN <b>WAR</b>
+            <small>STANDOFF 2 · 5V5</small>
+        </span>
+    </a>
+
+    <nav>
+        <a href="#match">Матч</a>
+        <a href="#maps">Карты</a>
+        <a href="#rosters">Составы</a>
+        <a href="#rules">Регламент</a>
+    </nav>
+
+    <a class="admin-link" href="admin.html">
+        ADMIN ↗
+    </a>
+</header>
+
+
+<main>
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="eyebrow">
+            <i></i>
+            SPECIAL CLAN MATCH · STANDOFF 2
+        </div>
+
+        <h1>
+            ONE MATCH.<br>
+            <em>ONE WINNER.</em>
+        </h1>
+
+        <p class="hero-copy">
+            Два клана. Одна битва.
+            Следи за ходом встречи, результатами карт
+            и итоговым счётом противостояния.
+        </p>
+
+        <div class="hero-meta">
+            <span>FORMAT <b>BO3</b></span>
+            <span>PLAYERS <b>5 VS 5</b></span>
+            <span>MAP POOL <b>4 MAPS</b></span>
+        </div>
+
+    </section>
+
+
+    <!-- MATCH -->
+
+    <section class="match-section" id="match">
+
+        <div class="section-head">
+
+            <div>
+                <div class="eyebrow">THE MAIN EVENT</div>
+                <h2>ГЛАВНОЕ ПРОТИВОСТОЯНИЕ</h2>
+            </div>
+
+            <span class="live-pill" id="statusBadge">
+                <i></i>
+                <span id="matchStatus">ОЖИДАНИЕ</span>
+            </span>
+
+        </div>
+
+
+        <div class="scoreboard">
+
+            <article class="team team-home">
+
+                <div class="team-logo" id="homeLogo">CW</div>
+
+                <div class="team-label">HOME CLAN</div>
+
+                <h3 id="homeName">OUR CLAN</h3>
+
+                <div class="team-score" id="homeScore">0</div>
+
+                <div class="team-wins-label">
+                    MAP WINS
+                </div>
+
+            </article>
+
+
+            <div class="versus">
+
+                <span>VS</span>
+
+                <small>BEST OF 3</small>
+
+                <div class="score-dash">—</div>
+
+            </div>
+
+
+            <article class="team team-away">
+
+                <div class="team-logo" id="awayLogo">?</div>
+
+                <div class="team-label">CHALLENGER</div>
+
+                <h3 id="awayName">ENEMY CLAN</h3>
+
+                <div class="team-score" id="awayScore">0</div>
+
+                <div class="team-wins-label">
+                    MAP WINS
+                </div>
+
+            </article>
+
+        </div>
+
+
+        <div class="match-foot">
+
+            <span id="matchNote">
+                Матч ещё не начался
+            </span>
+
+            <span id="updatedAt">
+                Ожидаем данные
+            </span>
+
+        </div>
+
+    </section>
+
+
+    <!-- MAPS -->
+
+    <section class="maps-section" id="maps">
+
+        <div class="section-head">
+
+            <div>
+                <div class="eyebrow">MAP VETO & RESULTS</div>
+                <h2>КАРТЫ МАТЧА</h2>
+            </div>
+
+            <span class="muted">
+                4 MAP POOL
+            </span>
+
+        </div>
+
+        <div class="map-grid" id="mapGrid"></div>
+
+        <p class="maps-info">
+            Четыре карты образуют общий пул.
+            Для BO3 используются максимум три карты.
+            Четвёртая карта остаётся запасной.
+        </p>
+
+    </section>
+
+
+    <!-- ROSTERS -->
+
+    <section class="rosters-section" id="rosters">
+
+        <div class="section-head">
+
+            <div>
+                <div class="eyebrow">TEAM LINEUPS</div>
+                <h2>СОСТАВЫ КЛАНОВ</h2>
+            </div>
+
+            <span class="muted">
+                5 VS 5
+            </span>
+
+        </div>
+
+
+        <div class="roster-grid">
+
+            <article class="roster-card">
+
+                <div class="roster-title">
+                    <span class="roster-mark">01</span>
+                    <h3 id="homeRosterName">OUR CLAN</h3>
+                </div>
+
+                <div class="player-list" id="homePlayers"></div>
+
+            </article>
+
+
+            <article class="roster-card">
+
+                <div class="roster-title">
+                    <span class="roster-mark">02</span>
+                    <h3 id="awayRosterName">ENEMY CLAN</h3>
+                </div>
+
+                <div class="player-list" id="awayPlayers"></div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- RULES -->
+
+    <section class="rules-section" id="rules">
+
+        <div class="eyebrow">MATCH FORMAT</div>
+
+        <h2>РЕГЛАМЕНТ ВСТРЕЧИ</h2>
+
+        <div class="rules-grid">
+
+            <div>
+                <b>01 / ФОРМАТ</b>
+
+                <p>
+                    Два клана, составы 5 на 5.
+                    Серия BO3: для победы в матче
+                    необходимо выиграть две карты.
+                </p>
+            </div>
+
+
+            <div>
+                <b>02 / КАРТЫ</b>
+
+                <p>
+                    В общем пуле четыре карты.
+                    Для серии BO3 выбираются три.
+                    Последняя карта остаётся запасной.
+                </p>
+            </div>
+
+
+            <div>
+                <b>03 / РЕЗУЛЬТАТ</b>
+
+                <p>
+                    Счёт раундов записывается отдельно
+                    для каждой карты. Общий счёт
+                    формируется по выигранным картам.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer>
+
+    <span>
+        CLAN WAR <b>·</b> STANDOFF 2
+    </span>
+
+    <span>
+        UNOFFICIAL COMMUNITY MATCH
+    </span>
+
+</footer>
+
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
