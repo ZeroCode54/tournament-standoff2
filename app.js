@@ -1,52 +1,8 @@
-const DEFAULT_DATA = {
-    homeName: "OUR CLAN",
-    awayName: "ENEMY CLAN",
-
-    homeLogo: "CW",
-    awayLogo: "?",
-
-    homeAvatar: "",
-    awayAvatar: "",
-
-    homePlayers: ["", "", "", "", ""],
-    awayPlayers: ["", "", "", "", ""],
-
-    homeScore: 0,
-    awayScore: 0,
-
-    status: "ОЖИДАНИЕ",
-    note: "Матч ещё не начался",
-
-    maps: [
-        {
-            name: "Карта не выбрана",
-            home: 0,
-            away: 0,
-            state: "НЕ ВЫБРАНА"
-        },
-        {
-            name: "Карта не выбрана",
-            home: 0,
-            away: 0,
-            state: "НЕ ВЫБРАНА"
-        },
-        {
-            name: "Карта не выбрана",
-            home: 0,
-            away: 0,
-            state: "НЕ ВЫБРАНА"
-        },
-        {
-            name: "Карта не выбрана",
-            home: 0,
-            away: 0,
-            state: "РЕЗЕРВ"
-        }
-    ]
-};
-
-
 let lastData = null;
+
+let initialLoadFinished = false;
+
+let loadingTimer = null;
 
 
 function getElement(id) {
@@ -54,21 +10,50 @@ function getElement(id) {
 }
 
 
-function setText(id, value) {
-    const element = getElement(id);
+/* =====================================
+   УДАЛЕНИЕ СКЕЛЕТОНОВ
+===================================== */
 
-    if (element) {
-        element.textContent = value ?? "";
-    }
+function removeSkeleton(element) {
+
+    if (!element) return;
+
+    element.classList.remove(
+        "skeleton",
+        "skeleton-square",
+        "skeleton-line",
+        "skeleton-pill",
+        "skeleton-score",
+        "skeleton-name",
+        "skeleton-note",
+        "skeleton-time",
+        "skeleton-map-number",
+        "skeleton-map-name",
+        "skeleton-map-score",
+        "skeleton-map-state",
+        "skeleton-roster-title",
+        "skeleton-player"
+    );
+
 }
 
 
-/*
-=====================================
-        АВАТАРКИ КЛАНОВ
-=====================================
-*/
+function setText(id, value) {
 
+    const element = getElement(id);
+
+    if (!element) return;
+
+    removeSkeleton(element);
+
+    element.textContent = value ?? "";
+
+}
+
+
+/* =====================================
+   АВАТАРКИ КЛАНОВ
+===================================== */
 
 function renderTeamLogo(id, avatarUrl, fallback) {
 
@@ -76,9 +61,10 @@ function renderTeamLogo(id, avatarUrl, fallback) {
 
     if (!container) return;
 
+    removeSkeleton(container);
+
     container.replaceChildren();
 
-    // Если аватарка существует, показываем изображение.
 
     if (avatarUrl) {
 
@@ -90,31 +76,31 @@ function renderTeamLogo(id, avatarUrl, fallback) {
 
         image.loading = "eager";
 
+
         image.onerror = function () {
 
             image.remove();
 
-            container.textContent = fallback || "?";
+            container.textContent = fallback || "—";
 
         };
+
 
         container.appendChild(image);
 
         return;
+
     }
 
-    // Если аватарки нет, показываем тег клана.
 
-    container.textContent = fallback || "?";
+    container.textContent = fallback || "—";
+
 }
 
 
-/*
-=====================================
-        СОСТАВЫ КЛАНОВ
-=====================================
-*/
-
+/* =====================================
+   СОСТАВЫ
+===================================== */
 
 function renderPlayers(id, players) {
 
@@ -125,9 +111,39 @@ function renderPlayers(id, players) {
     container.replaceChildren();
 
 
+    const validPlayers = Array.isArray(players)
+        ? players
+        : [];
+
+
+    const hasPlayers = validPlayers.some(
+        player => String(player || "").trim()
+    );
+
+
+    if (!hasPlayers) {
+
+        const empty = document.createElement("div");
+
+        empty.className = "player-row";
+
+        empty.textContent = "Состав пока не опубликован";
+
+        empty.style.color = "#a4afca";
+
+        container.appendChild(empty);
+
+        return;
+
+    }
+
+
     for (let i = 0; i < 5; i++) {
 
-        const name = players?.[i] || "Игрок не указан";
+        const name = String(validPlayers[i] || "").trim();
+
+
+        if (!name) continue;
 
 
         const row = document.createElement("div");
@@ -158,12 +174,9 @@ function renderPlayers(id, players) {
 }
 
 
-/*
-=====================================
-        КАРТЫ
-=====================================
-*/
-
+/* =====================================
+   КАРТЫ
+===================================== */
 
 function renderMaps(maps) {
 
@@ -174,13 +187,22 @@ function renderMaps(maps) {
     grid.replaceChildren();
 
 
-    (maps || DEFAULT_DATA.maps).forEach((map, index) => {
+    const mapList = Array.isArray(maps)
+        ? maps
+        : [];
+
+
+    for (let i = 0; i < 4; i++) {
+
+        const map = mapList[i];
+
 
         const card = document.createElement("article");
 
         card.className = "map-card";
 
-        card.dataset.index = String(index + 1).padStart(2, "0");
+
+        card.dataset.index = String(i + 1).padStart(2, "0");
 
 
         const number = document.createElement("div");
@@ -188,104 +210,148 @@ function renderMaps(maps) {
         number.className = "map-number";
 
         number.textContent =
-            `MAP ${String(index + 1).padStart(2, "0")}`;
+            `MAP ${String(i + 1).padStart(2, "0")}`;
 
 
         const name = document.createElement("div");
 
         name.className = "map-name";
 
-        name.textContent = map.name || "Карта не выбрана";
+        name.textContent = map?.name || "Карта не назначена";
 
 
         const score = document.createElement("div");
 
         score.className = "map-score";
 
-        score.textContent =
-            `${map.home ?? 0} : ${map.away ?? 0}`;
+        score.textContent = map
+            ? `${map.home ?? 0} : ${map.away ?? 0}`
+            : "— : —";
 
 
-        const status = document.createElement("div");
+        const state = document.createElement("div");
 
-        status.className = "map-state";
+        state.className = "map-state";
 
-        status.textContent = map.state || "НЕ ВЫБРАНА";
+        state.textContent = map?.state || "ОЖИДАНИЕ";
 
 
         card.append(
             number,
             name,
             score,
-            status
+            state
         );
 
 
         grid.appendChild(card);
 
-    });
+    }
 
 }
 
 
-/*
-=====================================
-        ОТОБРАЖЕНИЕ МАТЧА
-=====================================
-*/
-
+/* =====================================
+   ОТОБРАЖЕНИЕ МАТЧА
+===================================== */
 
 function render(data) {
 
-    const d = {
-        ...DEFAULT_DATA,
-        ...data
-    };
+    if (!data || typeof data !== "object") {
+
+        showLoadError("Сервер вернул некорректные данные.");
+
+        return;
+
+    }
+
+
+    // Убираем индикатор загрузки.
+
+    initialLoadFinished = true;
+
+    clearTimeout(loadingTimer);
+
+
+    const errorBox = getElement("connectionMessage");
+
+    if (errorBox) {
+        errorBox.hidden = true;
+    }
 
 
     // Названия кланов.
 
-    setText("homeName", d.homeName);
+    setText(
+        "homeName",
+        data.homeName || "—"
+    );
 
-    setText("awayName", d.awayName);
+    setText(
+        "awayName",
+        data.awayName || "—"
+    );
 
-    setText("homeRosterName", d.homeName);
+    setText(
+        "homeRosterName",
+        data.homeName || "—"
+    );
 
-    setText("awayRosterName", d.awayName);
+    setText(
+        "awayRosterName",
+        data.awayName || "—"
+    );
 
 
-    // Аватарки или теги.
+    // Аватарки.
 
     renderTeamLogo(
         "homeLogo",
-        d.homeAvatar,
-        d.homeLogo
+        data.homeAvatar,
+        data.homeLogo
     );
 
     renderTeamLogo(
         "awayLogo",
-        d.awayAvatar,
-        d.awayLogo
+        data.awayAvatar,
+        data.awayLogo
     );
 
 
-    // Общий счёт по картам.
+    // Общий счёт.
 
-    setText("homeScore", d.homeScore ?? 0);
+    setText(
+        "homeScore",
+        data.homeScore ?? 0
+    );
 
-    setText("awayScore", d.awayScore ?? 0);
+    setText(
+        "awayScore",
+        data.awayScore ?? 0
+    );
 
 
     // Статус матча.
 
-    setText("matchStatus", d.status || "ОЖИДАНИЕ");
+    setText(
+        "matchStatus",
+        data.status || "ОЖИДАНИЕ"
+    );
 
-    setText("matchNote", d.note || "");
 
+    setText(
+        "matchNote",
+        data.note || "Информация о матче отсутствует"
+    );
+
+
+    // Оформление статуса.
 
     const badge = getElement("statusBadge");
 
     if (badge) {
+
+        removeSkeleton(badge);
 
         badge.classList.remove(
             "is-live",
@@ -293,14 +359,14 @@ function render(data) {
         );
 
 
-        if (d.status === "LIVE") {
+        if (data.status === "LIVE") {
 
             badge.classList.add("is-live");
 
         }
 
 
-        if (d.status === "ЗАВЕРШЁН") {
+        if (data.status === "ЗАВЕРШЁН") {
 
             badge.classList.add("is-finished");
 
@@ -311,19 +377,19 @@ function render(data) {
 
     // Карты.
 
-    renderMaps(d.maps);
+    renderMaps(data.maps);
 
 
     // Составы.
 
     renderPlayers(
         "homePlayers",
-        d.homePlayers
+        data.homePlayers
     );
 
     renderPlayers(
         "awayPlayers",
-        d.awayPlayers
+        data.awayPlayers
     );
 
 
@@ -338,51 +404,123 @@ function render(data) {
             hour: "2-digit",
             minute: "2-digit"
         })
+
     );
 
 
-    lastData = d;
+    lastData = data;
 
 }
 
 
-/*
-=====================================
-        ЗАГРУЗКА ДАННЫХ
-=====================================
-*/
+/* =====================================
+   ОШИБКА ЗАГРУЗКИ
+===================================== */
 
+function showLoadError(message) {
 
-function showConnectionError() {
+    if (lastData) {
 
-    if (!lastData) {
+        // Не убираем уже загруженные данные,
+        // если временно пропала связь.
 
-        render(DEFAULT_DATA);
+        return;
 
     }
 
-    setText(
-        "updatedAt",
-        "ОШИБКА ПОДКЛЮЧЕНИЯ"
-    );
+
+    if (initialLoadFinished) return;
+
+    initialLoadFinished = true;
+
+
+    clearTimeout(loadingTimer);
+
+
+    // Вместо шаблонных названий показываем прочерк.
+
+    renderTeamLogo("homeLogo", "", "—");
+
+    renderTeamLogo("awayLogo", "", "—");
+
+
+    setText("homeName", "—");
+
+    setText("awayName", "—");
+
+    setText("homeRosterName", "—");
+
+    setText("awayRosterName", "—");
+
+    setText("homeScore", "—");
+
+    setText("awayScore", "—");
+
+    setText("matchStatus", "НЕТ ДАННЫХ");
+
+    setText("matchNote", "Не удалось загрузить информацию.");
+
+    setText("updatedAt", "НЕТ СОЕДИНЕНИЯ");
+
+
+    // Убираем skeleton со статуса.
+
+    const badge = getElement("statusBadge");
+
+    if (badge) {
+
+        removeSkeleton(badge);
+
+        badge.classList.remove(
+            "is-live",
+            "is-finished"
+        );
+
+    }
+
+
+    // Вместо пустых карт показываем нейтральное сообщение.
+
+    renderMaps([]);
+
+
+    // Составы.
+
+    renderPlayers("homePlayers", []);
+
+    renderPlayers("awayPlayers", []);
+
+
+    // Причина ошибки.
+
+    const errorBox = getElement("connectionMessage");
+
+    if (errorBox) {
+
+        errorBox.textContent = message;
+
+        errorBox.hidden = false;
+
+    }
 
 }
 
+
+/* =====================================
+   ПУБЛИЧНАЯ ЗАГРУЗКА
+===================================== */
 
 function loadTournamentData() {
 
     const apiUrl = window.APP_CONFIG?.API_URL;
 
 
-    // Демо-режим.
+    // Если URL базы не настроен.
 
     if (!apiUrl) {
 
-        render(DEFAULT_DATA);
-
-        setText(
-            "updatedAt",
-            "ДЕМО-РЕЖИМ"
+        showLoadError(
+            "Подключение к базе данных ещё не настроено. Проверь config.js."
         );
 
         return;
@@ -390,12 +528,12 @@ function loadTournamentData() {
     }
 
 
+    // Удаляем предыдущий JSONP-запрос.
+
     const oldScript = getElement("tournament-api");
 
     if (oldScript) {
-
         oldScript.remove();
-
     }
 
 
@@ -416,47 +554,59 @@ function loadTournamentData() {
         Date.now();
 
 
-    script.onerror = showConnectionError;
+    script.onerror = function () {
+
+        showLoadError(
+            "Не удалось соединиться с сервером турнира."
+        );
+
+    };
 
 
     document.head.appendChild(script);
 
+
+    // Если сервер не ответил за 12 секунд.
+
+    if (!initialLoadFinished) {
+
+        clearTimeout(loadingTimer);
+
+        loadingTimer = setTimeout(() => {
+
+            showLoadError(
+                "Сервер не ответил. Проверь подключение к интернету."
+            );
+
+        }, 12000);
+
+    }
+
 }
 
 
-/*
-=====================================
-        GOOGLE APPS SCRIPT
-=====================================
-*/
-
+/* =====================================
+   GOOGLE APPS SCRIPT CALLBACK
+===================================== */
 
 window.clanWarCallback = function (data) {
-
-    if (!data || typeof data !== "object") {
-
-        showConnectionError();
-
-        return;
-
-    }
 
     render(data);
 
 };
 
 
-/*
-=====================================
-        ЗАПУСК
-=====================================
-*/
+/* =====================================
+   ЗАПУСК
+===================================== */
 
+// Скелетоны уже находятся в HTML.
+// Данные загружаются сразу после открытия страницы.
 
 loadTournamentData();
 
 
-// Обновление каждые 15 секунд.
+// Автоматическое обновление каждые 15 секунд.
 
 setInterval(() => {
 
