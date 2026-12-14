@@ -1,3 +1,732 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #080d20;
+    --panel: #101a35;
+    --panel2: #14213f;
+
+    --red: #e52d50;
+
+    --text: #f4f6ff;
+    --muted: #a4afca;
+
+    --line: #253252;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, Arial, sans-serif;
+    font-size: 16px;
+    background-image:
+        radial-gradient(
+            ellipse at 75% 0%,
+            #17264a66,
+            transparent 42%
+        );
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* HEADER */
+
+.topbar {
+    min-height: 82px;
+    border-bottom: 1px solid var(--line);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 max(calc((100% - 1180px) / 2), 5%);
+
+    position: sticky;
+    top: 0;
+
+    background: #080d20ed;
+    backdrop-filter: blur(12px);
+
+    z-index: 5;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    font-weight: 900;
+    letter-spacing: 1px;
+    font-size: 16px;
+}
+
+.brand-mark {
+    background: var(--red);
+    padding: 11px;
+
+    font-family: 'Barlow Condensed';
+    font-size: 27px;
+
+    transform: skew(-8deg);
+}
+
+.brand small {
+    display: block;
+
+    color: var(--muted);
+
+    font-size: 11px;
+    letter-spacing: 2px;
+
+    margin-top: 4px;
+}
+
+.topbar nav {
+    display: flex;
+    gap: 30px;
+
+    color: #b9c3dc;
+
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.topbar nav a {
+    transition: color .2s;
+}
+
+.topbar nav a:hover {
+    color: var(--red);
+}
+
+.admin-link {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+
+    border: 1px solid #445171;
+    padding: 13px 17px;
+
+    transition: .2s;
+}
+
+.admin-link:hover {
+    background: var(--red);
+    border-color: var(--red);
+}
+
+/* HERO */
+
+.hero {
+    max-width: 1180px;
+    margin: auto;
+
+    padding: 110px 24px 90px;
+
+    position: relative;
+    overflow: hidden;
+}
+
+.hero:after {
+    content: 'CLAN WAR';
+
+    position: absolute;
+
+    right: 2%;
+    top: 75px;
+
+    font: 900 clamp(65px, 13vw, 180px)/.8 'Barlow Condensed';
+
+    color: #ffffff06;
+    pointer-events: none;
+}
+
+.eyebrow {
+    font-size: 13px;
+    letter-spacing: 2.5px;
+
+    color: #b6c1dc;
+    font-weight: 800;
+}
+
+.eyebrow i,
+.live-pill i {
+    display: inline-block;
+
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+    background: var(--red);
+
+    margin-right: 10px;
+
+    box-shadow: 0 0 12px var(--red);
+}
+
+.hero h1 {
+    font: 900 clamp(65px, 10vw, 115px)/.9 'Barlow Condensed';
+
+    letter-spacing: -2px;
+    margin: 28px 0;
+}
+
+.hero h1 em {
+    font-style: normal;
+    color: var(--red);
+}
+
+.hero-copy {
+    color: var(--muted);
+
+    max-width: 540px;
+
+    line-height: 1.8;
+    font-size: 17px;
+}
+
+.hero-meta {
+    display: flex;
+    gap: 32px;
+
+    margin-top: 40px;
+
+    color: #a0acc8;
+
+    font-size: 12px;
+    letter-spacing: 1.5px;
+}
+
+.hero-meta b {
+    color: #fff;
+    margin-left: 7px;
+    font-size: 14px;
+}
+
+/* SECTIONS */
+
+.match-section,
+.maps-section,
+.rosters-section,
+.rules-section {
+    max-width: 1180px;
+    margin: 0 auto;
+
+    padding: 45px 24px 75px;
+}
+
+.section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+
+    margin-bottom: 28px;
+}
+
+.section-head h2,
+.rules-section h2 {
+    font: 800 39px 'Barlow Condensed';
+    letter-spacing: .5px;
+
+    margin: 9px 0 0;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+/* STATUS */
+
+.live-pill {
+    border: 1px solid #5b2a42;
+    color: #ff8297;
+
+    padding: 11px 15px;
+
+    font-size: 12px;
+    letter-spacing: 1.5px;
+}
+
+.live-pill.is-live i {
+    animation: pulse 1.2s infinite;
+}
+
+.live-pill.is-finished {
+    color: #a1e5b3;
+    border-color: #315b43;
+}
+
+.live-pill.is-finished i {
+    background: #65cf83;
+    box-shadow: 0 0 12px #65cf83;
+}
+
+@keyframes pulse {
+    50% {
+        opacity: .3;
+    }
+}
+
+/* SCOREBOARD */
+
+.scoreboard {
+    display: grid;
+
+    grid-template-columns: 1fr 140px 1fr;
+
+    background: linear-gradient(
+        115deg,
+        #121d3b,
+        #0d1730
+    );
+
+    border: 1px solid #293657;
+
+    min-height: 320px;
+
+    position: relative;
+    overflow: hidden;
+}
+
+.scoreboard:before {
+    content: '';
+
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        90deg,
+        #e52d5010,
+        transparent 48%,
+        #4a75d010
+    );
+
+    pointer-events: none;
+}
+
+.team {
+    padding: 38px 25px;
+    text-align: center;
+    position: relative;
+}
+
+.team-logo {
+    width: 82px;
+    height: 82px;
+
+    margin: 0 auto 17px;
+
+    border: 1px solid #465575;
+    background: #1a294b;
+
+    display: grid;
+    place-items: center;
+
+    font: 800 28px 'Barlow Condensed';
+    color: #fff;
+
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.team-logo img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+.team-label {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 2px;
+}
+
+.team h3 {
+    font: 800 32px 'Barlow Condensed';
+    margin: 9px 0;
+    overflow-wrap: anywhere;
+}
+
+.team-score {
+    font: 900 76px/.95 'Barlow Condensed';
+}
+
+.team-wins-label {
+    margin-top: 10px;
+
+    font-size: 11px;
+    color: var(--muted);
+
+    letter-spacing: 2px;
+}
+
+.versus {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    z-index: 1;
+}
+
+.versus span {
+    font: 900 48px 'Barlow Condensed';
+    color: var(--red);
+}
+
+.versus small {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1.5px;
+}
+
+.score-dash {
+    color: #4a5878;
+    margin-top: 10px;
+    font-size: 22px;
+}
+
+.match-foot {
+    display: flex;
+    justify-content: space-between;
+
+    padding: 17px 20px;
+
+    background: #0d162d;
+
+    border: 1px solid #293657;
+    border-top: 0;
+
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* MAPS */
+
+.map-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+}
+
+.map-card {
+    min-height: 205px;
+    padding: 21px;
+
+    background: linear-gradient(
+        145deg,
+        #172443,
+        #101a33
+    );
+
+    border: 1px solid #293657;
+
+    position: relative;
+    overflow: hidden;
+}
+
+.map-card:after {
+    content: attr(data-index);
+
+    position: absolute;
+
+    right: 8px;
+    bottom: -22px;
+
+    font: 900 100px 'Barlow Condensed';
+    color: #ffffff08;
+
+    pointer-events: none;
+}
+
+.map-number {
+    color: var(--red);
+    font: 800 16px 'Barlow Condensed';
+    letter-spacing: 1px;
+}
+
+.map-name {
+    font: 800 29px 'Barlow Condensed';
+    margin: 27px 0 14px;
+}
+
+.map-score {
+    font-size: 16px;
+    color: #c1cbe0;
+}
+
+.map-state {
+    font-size: 12px;
+    color: #a1aecb;
+    letter-spacing: 1px;
+    margin-top: 10px;
+}
+
+.maps-info {
+    color: var(--muted);
+
+    font-size: 14px;
+    line-height: 1.8;
+
+    margin-top: 20px;
+}
+
+/* ROSTERS */
+
+.roster-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.roster-card {
+    background: #101a35;
+    border: 1px solid #293657;
+
+    padding: 25px;
+}
+
+.roster-title {
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.roster-title h3 {
+    font: 800 29px 'Barlow Condensed';
+    margin: 0;
+}
+
+.roster-mark {
+    color: var(--red);
+    font: 800 19px 'Barlow Condensed';
+}
+
+.player-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 15px 0;
+
+    border-top: 1px solid #293657;
+
+    font-size: 15px;
+}
+
+.player-number {
+    color: #8998b8;
+    font: 700 16px 'Barlow Condensed';
+    margin-right: 14px;
+}
+
+.player-name {
+    color: #e9edfa;
+}
+
+/* RULES */
+
+.rules-section {
+    border-top: 1px solid var(--line);
+    padding-top: 60px;
+}
+
+.rules-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 38px;
+    margin-top: 34px;
+}
+
+.rules-grid b {
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    color: var(--red);
+}
+
+.rules-grid p {
+    font-size: 15px;
+    line-height: 1.9;
+
+    color: #b3bed5;
+    margin-top: 14px;
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid var(--line);
+
+    padding: 28px max(calc((100% - 1132px) / 2), 5%);
+
+    display: flex;
+    justify-content: space-between;
+
+    color: #96a3c1;
+
+    font-size: 11px;
+    letter-spacing: 1.5px;
+}
+
+footer b {
+    color: var(--red);
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+
+    .topbar {
+        min-height: 72px;
+    }
+
+    .topbar nav {
+        display: none;
+    }
+
+    .hero {
+        padding: 75px 20px 60px;
+    }
+
+    .hero h1 {
+        font-size: clamp(58px, 13vw, 85px);
+    }
+
+    .hero-copy {
+        font-size: 16px;
+    }
+
+    .hero-meta {
+        gap: 17px;
+        flex-wrap: wrap;
+        line-height: 1.8;
+    }
+
+    .scoreboard {
+        grid-template-columns: 1fr 48px 1fr;
+        min-height: 260px;
+    }
+
+    .team {
+        padding: 28px 7px;
+    }
+
+    .team-logo {
+        width: 62px;
+        height: 62px;
+    }
+
+    .team h3 {
+        font-size: 23px;
+    }
+
+    .team-score {
+        font-size: 57px;
+    }
+
+    .team-label {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .team-wins-label {
+        font-size: 9px;
+    }
+
+    .versus span {
+        font-size: 30px;
+    }
+
+    .versus small {
+        font-size: 9px;
+    }
+
+    .match-foot {
+        gap: 10px;
+        flex-wrap: wrap;
+        font-size: 12px;
+    }
+
+    .map-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .map-card {
+        min-height: 180px;
+        padding: 16px;
+    }
+
+    .map-name {
+        font-size: 25px;
+    }
+
+    .map-score {
+        font-size: 14px;
+    }
+
+    .map-state {
+        font-size: 10px;
+    }
+
+    .roster-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .player-row {
+        font-size: 14px;
+    }
+
+    .rules-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .rules-grid p {
+        font-size: 14px;
+    }
+
+    .section-head h2,
+    .rules-section h2 {
+        font-size: 31px;
+    }
+
+    .eyebrow {
+        font-size: 11px;
+    }
+
+    .muted {
+        font-size: 11px;
+    }
+
+    footer {
+        gap: 14px;
+        flex-wrap: wrap;
+        font-size: 10px;
+    }
+}
+
 /* =====================================
    SKELETON LOADING
 ===================================== */
