@@ -3,24 +3,18 @@
 
 <head>
 
-    <base target="_top">
-
     <meta charset="UTF-8">
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta name="theme-color" content="#080d20">
 
     <title>CLAN WAR — ADMIN</title>
 
     <style>
-
-        :root {
-            --bg: #080d20;
-            --panel: #101a35;
-            --red: #e52d50;
-            --text: #f4f6ff;
-            --muted: #a4afca;
-            --line: #293657;
-        }
 
         * {
             box-sizing: border-box;
@@ -28,297 +22,78 @@
 
         body {
             margin: 0;
-            background: var(--bg);
-            color: var(--text);
-            font-family: Arial, sans-serif;
-            font-size: 15px;
-            padding: 25px;
-        }
 
-        .container {
-            max-width: 1050px;
-            margin: 35px auto;
-        }
-
-        .eyebrow {
-            color: #b6c1dc;
-            letter-spacing: 2px;
-            font-size: 12px;
-            font-weight: 800;
-        }
-
-        h1 {
-            font-size: 65px;
-            margin: 15px 0 30px;
-            font-weight: 900;
-        }
-
-        h1 span {
-            color: var(--red);
-        }
-
-        h2 {
-            font-size: 25px;
-            margin-top: 0;
-        }
-
-        h3 {
-            font-size: 19px;
-            margin-top: 32px;
-        }
-
-        p {
-            color: var(--muted);
-            font-size: 14px;
-            line-height: 1.7;
-        }
-
-        .card {
-            background: var(--panel);
-            border: 1px solid var(--line);
-            padding: 25px;
-            margin-bottom: 18px;
-        }
-
-        .login {
-            max-width: 450px;
-        }
-
-        input,
-        select {
-            width: 100%;
-            margin-top: 9px;
-            padding: 14px;
-
-            background: #080f24;
-            border: 1px solid #344365;
-
-            color: white;
-            font-size: 14px;
-
-            outline: none;
-            border-radius: 0;
-        }
-
-        input:focus,
-        select:focus {
-            border-color: var(--red);
-        }
-
-        label {
-            display: block;
-            color: #b6c1dc;
-            font-size: 13px;
-        }
-
-        button {
-            background: var(--red);
-            color: white;
-
-            border: 0;
-            padding: 15px 20px;
-
-            font-size: 13px;
-            font-weight: 800;
-            letter-spacing: 1px;
-
-            cursor: pointer;
-            margin-top: 18px;
-        }
-
-        button:hover {
-            filter: brightness(1.12);
-        }
-
-        button:disabled {
-            opacity: .6;
-            cursor: wait;
-        }
-
-        .secondary {
-            background: #263555;
-        }
-
-        .danger {
-            background: #472337;
-        }
-
-        .form-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 18px;
-            margin: 18px 0;
-        }
-
-        .admin-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-        }
-
-        /* AVATARS */
-
-        .avatar-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 18px;
-            margin-top: 20px;
-        }
-
-        .avatar-editor {
-            background: #0b142b;
-            border: 1px solid #263555;
-            padding: 20px;
-        }
-
-        .avatar-heading {
-            font-size: 18px;
-            font-weight: 800;
-            margin-bottom: 15px;
-        }
-
-        .avatar-preview {
-            width: 112px;
-            height: 112px;
-
-            background: #182748;
-            border: 1px solid #465575;
-            border-radius: 8px;
-
-            overflow: hidden;
+            min-height: 100vh;
 
             display: grid;
             place-items: center;
 
-            color: #a4afca;
+            background: #080d20;
 
-            font-size: 12px;
-            text-align: center;
+            color: #fff;
 
-            margin-bottom: 15px;
+            font-family: Arial, sans-serif;
+
+            padding: 20px;
         }
 
-        .avatar-preview img {
+        .box {
             width: 100%;
-            height: 100%;
+            max-width: 450px;
+
+            padding: 35px;
+
+            background: #101a35;
+
+            border: 1px solid #293657;
+
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 35px;
+
+            margin-top: 0;
+        }
+
+        h1 span {
+            color: #e52d50;
+        }
+
+        p {
+            color: #8e9ab8;
+
+            line-height: 1.7;
+
+            font-size: 13px;
+        }
+
+        button {
+            width: 100%;
+
+            padding: 15px;
+
+            margin-top: 15px;
+
+            border: none;
+
+            background: #e52d50;
+
+            color: white;
+
+            font-weight: 800;
+
+            cursor: pointer;
+        }
+
+        code {
             display: block;
-            object-fit: cover;
-        }
 
-        .avatar-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
+            overflow-wrap: anywhere;
 
-        .avatar-actions button {
-            margin-top: 12px;
-        }
+            color: #e9a1b0;
 
-        .avatar-actions .secondary {
-            background: #263555;
-        }
-
-        .avatar-status {
-            color: #9be0b1;
-            font-size: 12px;
-            margin-top: 12px;
-            min-height: 18px;
-        }
-
-        .avatar-hint {
-            color: var(--muted);
-            font-size: 12px;
-            line-height: 1.6;
-            margin-top: 12px;
-        }
-
-        /* MAPS */
-
-        .map-inputs {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 14px;
-        }
-
-        .map-editor {
-            background: #0b142b;
-            padding: 17px;
-            border: 1px solid #263555;
-        }
-
-        .map-editor b {
-            font-size: 19px;
-            color: var(--red);
-        }
-
-        /* PLAYERS */
-
-        .player-grid {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 12px;
-        }
-
-        .player-editor {
-            background: #0b142b;
-            padding: 12px;
-            border: 1px solid #263555;
-        }
-
-        .error {
-            color: #ff8297;
-            font-size: 13px;
-            margin-top: 12px;
-        }
-
-        .message {
-            color: #9be0b1;
-            font-size: 13px;
-            margin-top: 12px;
-        }
-
-        .hint {
-            color: var(--muted);
-            font-size: 11px;
-            margin-top: 8px;
-            line-height: 1.5;
-        }
-
-        [hidden] {
-            display: none !important;
-        }
-
-        @media (max-width: 700px) {
-
-            body {
-                padding: 12px;
-            }
-
-            h1 {
-                font-size: 48px;
-            }
-
-            .form-grid,
-            .map-inputs,
-            .avatar-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .player-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .card {
-                padding: 18px;
-            }
-
-            .admin-head {
-                align-items: flex-start;
-                flex-direction: column;
-            }
-
+            margin-top: 15px;
         }
 
     </style>
@@ -328,1220 +103,72 @@
 
 <body>
 
-<div class="container">
+    <div class="box">
 
-    <div class="eyebrow">
-        STANDOFF 2 · TOURNAMENT CONTROL
-    </div>
+        <h1>
+            CLAN <span>WAR</span>
+        </h1>
 
-    <h1>
-        ADMIN <span>PANEL</span>
-    </h1>
-
-
-    <!-- LOGIN -->
-
-    <section class="card login" id="loginBox">
-
-        <h2>ВХОД АДМИНИСТРАТОРА</h2>
-
-        <p>
-            Введите секретный пароль администратора,
-            который был установлен в Google Apps Script.
+        <p id="message">
+            Переход в панель администратора...
         </p>
 
-        <input
-            id="tokenInput"
-            type="password"
-            placeholder="ADMIN TOKEN"
-            autocomplete="current-password"
-        >
-
-        <button id="loginButton">
-            ВОЙТИ
+        <button id="openButton" hidden>
+            ОТКРЫТЬ АДМИН-ПАНЕЛЬ
         </button>
 
-        <div id="loginError" class="error"></div>
+        <code id="apiAddress"></code>
 
-    </section>
+    </div>
 
 
-    <!-- EDITOR -->
+    <script src="config.js"></script>
 
-    <section id="editor" hidden>
+    <script>
 
+        const url = window.APP_CONFIG?.API_URL;
 
-        <!-- MATCH -->
+        const message = document.getElementById("message");
 
-        <div class="card">
+        const button = document.getElementById("openButton");
 
-            <div class="admin-head">
+        const address = document.getElementById("apiAddress");
 
-                <h2>УПРАВЛЕНИЕ МАТЧЕМ</h2>
 
-                <button
-                    class="secondary"
-                    id="reloadButton"
-                    type="button"
-                >
-                    ОБНОВИТЬ
-                </button>
+        function openAdmin() {
 
-            </div>
+            if (!url) {
 
+                message.textContent =
+                    "Сначала необходимо подключить Google Apps Script в config.js.";
 
-            <div class="form-grid">
-
-                <label>
-                    Название нашего клана
-
-                    <input id="homeNameInput">
-                </label>
-
-
-                <label>
-                    Название клана соперника
-
-                    <input id="awayNameInput">
-                </label>
-
-
-                <label>
-                    Тег / инициалы нашего клана
-
-                    <input
-                        id="homeLogoInput"
-                        maxlength="12"
-                    >
-                </label>
-
-
-                <label>
-                    Тег / инициалы соперника
-
-                    <input
-                        id="awayLogoInput"
-                        maxlength="12"
-                    >
-                </label>
-
-
-                <label>
-                    Статус матча
-
-                    <select id="statusInput">
-
-                        <option value="ОЖИДАНИЕ">
-                            ОЖИДАНИЕ
-                        </option>
-
-                        <option value="LIVE">
-                            LIVE
-                        </option>
-
-                        <option value="ЗАВЕРШЁН">
-                            ЗАВЕРШЁН
-                        </option>
-
-                    </select>
-                </label>
-
-
-                <label>
-                    Примечание
-
-                    <input
-                        id="noteInput"
-                        maxlength="150"
-                        placeholder="Например: Матч начнётся в 18:00"
-                    >
-                </label>
-
-            </div>
-
-        </div>
-
-
-        <!-- CLAN AVATARS -->
-
-        <div class="card">
-
-            <h2>АВАТАРКИ КЛАНОВ</h2>
-
-            <p>
-                Загрузи изображения двух команд.
-                После публикации они будут отображаться
-                на главной странице вместо буквенных тегов.
-            </p>
-
-
-            <div class="avatar-grid">
-
-                <!-- HOME -->
-
-                <div class="avatar-editor">
-
-                    <div class="avatar-heading">
-                        OUR CLAN
-                    </div>
-
-                    <div
-                        class="avatar-preview"
-                        id="homeAvatarPreview"
-                    >
-                        Нет аватарки
-                    </div>
-
-                    <input
-                        type="hidden"
-                        id="homeAvatarInput"
-                    >
-
-                    <input
-                        type="file"
-                        id="homeAvatarFile"
-                        accept="image/png,image/jpeg,image/webp"
-                    >
-
-                    <div class="avatar-hint">
-                        PNG, JPG или WEBP. Максимум 2 МБ.
-                        Квадратное изображение рекомендуется.
-                    </div>
-
-                    <div class="avatar-actions">
-
-                        <button
-                            type="button"
-                            id="uploadHomeAvatar"
-                        >
-                            ЗАГРУЗИТЬ
-                        </button>
-
-                        <button
-                            type="button"
-                            class="secondary"
-                            id="removeHomeAvatar"
-                        >
-                            УБРАТЬ
-                        </button>
-
-                    </div>
-
-                    <div
-                        class="avatar-status"
-                        id="homeAvatarStatus"
-                    ></div>
-
-                </div>
-
-
-                <!-- AWAY -->
-
-                <div class="avatar-editor">
-
-                    <div class="avatar-heading">
-                        ENEMY CLAN
-                    </div>
-
-                    <div
-                        class="avatar-preview"
-                        id="awayAvatarPreview"
-                    >
-                        Нет аватарки
-                    </div>
-
-                    <input
-                        type="hidden"
-                        id="awayAvatarInput"
-                    >
-
-                    <input
-                        type="file"
-                        id="awayAvatarFile"
-                        accept="image/png,image/jpeg,image/webp"
-                    >
-
-                    <div class="avatar-hint">
-                        PNG, JPG или WEBP. Максимум 2 МБ.
-                        Квадратное изображение рекомендуется.
-                    </div>
-
-                    <div class="avatar-actions">
-
-                        <button
-                            type="button"
-                            id="uploadAwayAvatar"
-                        >
-                            ЗАГРУЗИТЬ
-                        </button>
-
-                        <button
-                            type="button"
-                            class="secondary"
-                            id="removeAwayAvatar"
-                        >
-                            УБРАТЬ
-                        </button>
-
-                    </div>
-
-                    <div
-                        class="avatar-status"
-                        id="awayAvatarStatus"
-                    ></div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- ROSTERS -->
-
-        <div class="card">
-
-            <h2>СОСТАВЫ КЛАНОВ</h2>
-
-            <h3>НАШ КЛАН</h3>
-
-            <div
-                id="homePlayers"
-                class="player-grid"
-            ></div>
-
-
-            <h3>КЛАН СОПЕРНИКА</h3>
-
-            <div
-                id="awayPlayers"
-                class="player-grid"
-            ></div>
-
-        </div>
-
-
-        <!-- MAPS -->
-
-        <div class="card">
-
-            <h2>КАРТЫ И РЕЗУЛЬТАТЫ</h2>
-
-            <p>
-                Заполни названия карт и счёт по раундам.
-                Для подсчёта победы на карте установи статус
-                «ЗАВЕРШЕНА».
-            </p>
-
-            <div id="mapInputs" class="map-inputs"></div>
-
-        </div>
-
-
-        <!-- SAVE -->
-
-        <div class="card">
-
-            <h2>ПУБЛИКАЦИЯ</h2>
-
-            <p>
-                После сохранения результаты появятся
-                на главной странице у всех посетителей.
-            </p>
-
-            <button id="saveButton">
-                СОХРАНИТЬ И ОПУБЛИКОВАТЬ
-            </button>
-
-            <div id="saveMessage" class="message"></div>
-
-        </div>
-
-    </section>
-
-</div>
-
-
-<script>
-
-    let adminToken = "";
-
-    let currentData = null;
-
-
-    const $ = id => document.getElementById(id);
-
-
-    /*
-    =====================================
-        СООБЩЕНИЯ
-    =====================================
-    */
-
-
-    function showLoginError(message) {
-        $("loginError").textContent = message;
-    }
-
-
-    function showSaveMessage(message) {
-        $("saveMessage").textContent = message;
-    }
-
-
-    /*
-    =====================================
-        АВАТАРКИ: ПРЕДПРОСМОТР
-    =====================================
-    */
-
-
-    function setAvatarPreview(side, url) {
-
-        const container = $(`${side}AvatarPreview`);
-
-        container.replaceChildren();
-
-        if (!url) {
-
-            container.textContent = "Нет аватарки";
-
-            return;
-
-        }
-
-
-        const image = document.createElement("img");
-
-        image.src = url;
-
-        image.alt = "Аватарка клана";
-
-        image.onerror = function () {
-
-            container.textContent = "Не удалось загрузить изображение";
-
-        };
-
-
-        container.appendChild(image);
-
-    }
-
-
-    /*
-    =====================================
-        АВАТАРКИ: ЗАГРУЗКА
-    =====================================
-    */
-
-
-    function uploadAvatar(side) {
-
-        const fileInput = $(`${side}AvatarFile`);
-
-        const file = fileInput.files[0];
-
-
-        if (!file) {
-
-            $(`${side}AvatarStatus`).textContent =
-                "Сначала выбери изображение.";
-
-            return;
-
-        }
-
-
-        if (!adminToken) {
-
-            $(`${side}AvatarStatus`).textContent =
-                "Необходимо войти в панель администратора.";
-
-            return;
-
-        }
-
-
-        const allowedTypes = [
-            "image/png",
-            "image/jpeg",
-            "image/webp"
-        ];
-
-
-        if (!allowedTypes.includes(file.type)) {
-
-            $(`${side}AvatarStatus`).textContent =
-                "Поддерживаются PNG, JPG и WEBP.";
-
-            return;
-
-        }
-
-
-        if (file.size > 2 * 1024 * 1024) {
-
-            $(`${side}AvatarStatus`).textContent =
-                "Максимальный размер файла — 2 МБ.";
-
-            return;
-
-        }
-
-
-        const button = $(
-            side === "home"
-                ? "uploadHomeAvatar"
-                : "uploadAwayAvatar"
-        );
-
-
-        button.disabled = true;
-
-        button.textContent = "ЗАГРУЗКА...";
-
-
-        $(`${side}AvatarStatus`).textContent =
-            "Отправляем изображение на Google Drive...";
-
-
-        const reader = new FileReader();
-
-
-        reader.onload = function () {
-
-            google.script.run
-
-                .withSuccessHandler(result => {
-
-                    button.disabled = false;
-
-                    button.textContent = "ЗАГРУЗИТЬ";
-
-
-                    if (!result || !result.ok) {
-
-                        $(`${side}AvatarStatus`).textContent =
-                            result?.message || "Ошибка загрузки.";
-
-                        return;
-
-                    }
-
-
-                    $(`${side}AvatarInput`).value = result.url;
-
-
-                    setAvatarPreview(
-                        side,
-                        result.url
-                    );
-
-
-                    $(`${side}AvatarStatus`).textContent =
-                        result.message || "Аватарка загружена.";
-
-
-                    fileInput.value = "";
-
-                })
-
-
-                .withFailureHandler(error => {
-
-                    button.disabled = false;
-
-                    button.textContent = "ЗАГРУЗИТЬ";
-
-
-                    $(`${side}AvatarStatus`).textContent =
-                        "Ошибка: " + error.message;
-
-                })
-
-
-                .adminUploadAvatar(
-                    adminToken,
-                    side,
-                    reader.result,
-                    file.name
-                );
-
-        };
-
-
-        reader.onerror = function () {
-
-            button.disabled = false;
-
-            button.textContent = "ЗАГРУЗИТЬ";
-
-            $(`${side}AvatarStatus`).textContent =
-                "Не удалось прочитать файл.";
-
-        };
-
-
-        reader.readAsDataURL(file);
-
-    }
-
-
-    /*
-    =====================================
-        АВАТАРКИ: УДАЛЕНИЕ
-    =====================================
-    */
-
-
-    function removeAvatar(side) {
-
-        $(`${side}AvatarInput`).value = "";
-
-        $(`${side}AvatarFile`).value = "";
-
-        setAvatarPreview(side, "");
-
-        $(`${side}AvatarStatus`).textContent =
-            "Аватарка будет удалена после сохранения.";
-
-    }
-
-
-    /*
-    =====================================
-        АВТОРИЗАЦИЯ
-    =====================================
-    */
-
-
-    function login() {
-
-        const token = $("tokenInput").value.trim();
-
-
-        if (!token) {
-
-            showLoginError("Введите пароль.");
-
-            return;
-
-        }
-
-
-        adminToken = token;
-
-        $("loginButton").disabled = true;
-
-        showLoginError("Проверка пароля...");
-
-
-        google.script.run
-
-            .withSuccessHandler(result => {
-
-                $("loginButton").disabled = false;
-
-
-                if (!result || !result.ok) {
-
-                    showLoginError(
-                        result?.error || "Не удалось выполнить вход."
-                    );
-
-                    return;
-
-                }
-
-
-                currentData = result.data;
-
-                fillEditor(currentData);
-
-                $("loginBox").hidden = true;
-
-                $("editor").hidden = false;
-
-            })
-
-
-            .withFailureHandler(error => {
-
-                $("loginButton").disabled = false;
-
-                showLoginError(
-                    error.message || "Ошибка сервера."
-                );
-
-            })
-
-
-            .adminGet(adminToken);
-
-    }
-
-
-    /*
-    =====================================
-        СОЗДАНИЕ ПОЛЕЙ ИГРОКОВ
-    =====================================
-    */
-
-
-    function createPlayerFields(containerId, players) {
-
-        const container = $(containerId);
-
-        container.replaceChildren();
-
-
-        for (let i = 0; i < 5; i++) {
-
-            const wrapper = document.createElement("div");
-
-            wrapper.className = "player-editor";
-
-
-            const label = document.createElement("label");
-
-            label.textContent = `Игрок ${i + 1}`;
-
-
-            const input = document.createElement("input");
-
-            input.type = "text";
-
-            input.maxLength = 40;
-
-            input.dataset.player = String(i);
-
-            input.value = players?.[i] || "";
-
-            input.placeholder = "Ник игрока";
-
-
-            label.appendChild(input);
-
-            wrapper.appendChild(label);
-
-            container.appendChild(wrapper);
-
-        }
-
-    }
-
-
-    /*
-    =====================================
-        СОЗДАНИЕ ПОЛЕЙ КАРТ
-    =====================================
-    */
-
-
-    function createMapFields(maps) {
-
-        const container = $("mapInputs");
-
-        container.replaceChildren();
-
-
-        const statuses = [
-            "НЕ ВЫБРАНА",
-            "ВЫБРАНА",
-            "В ИГРЕ",
-            "ЗАВЕРШЕНА",
-            "РЕЗЕРВ"
-        ];
-
-
-        for (let i = 0; i < 4; i++) {
-
-            const map = maps?.[i] || {};
-
-
-            const wrapper = document.createElement("div");
-
-            wrapper.className = "map-editor";
-
-
-            const title = document.createElement("b");
-
-            title.textContent =
-                `MAP ${String(i + 1).padStart(2, "0")}`;
-
-
-            const nameLabel = document.createElement("label");
-
-            nameLabel.textContent = "Название карты";
-
-
-            const nameInput = document.createElement("input");
-
-            nameInput.type = "text";
-
-            nameInput.maxLength = 80;
-
-            nameInput.dataset.field = "name";
-
-            nameInput.value = map.name || "";
-
-            nameInput.placeholder = "Например, Sandstone";
-
-
-            nameLabel.appendChild(nameInput);
-
-
-            const scores = document.createElement("div");
-
-            scores.className = "form-grid";
-
-
-            const homeLabel = document.createElement("label");
-
-            homeLabel.textContent = "Наш счёт";
-
-
-            const homeInput = document.createElement("input");
-
-            homeInput.type = "number";
-
-            homeInput.min = 0;
-
-            homeInput.max = 99;
-
-            homeInput.dataset.field = "home";
-
-            homeInput.value = map.home ?? 0;
-
-
-            homeLabel.appendChild(homeInput);
-
-
-            const awayLabel = document.createElement("label");
-
-            awayLabel.textContent = "Счёт соперника";
-
-
-            const awayInput = document.createElement("input");
-
-            awayInput.type = "number";
-
-            awayInput.min = 0;
-
-            awayInput.max = 99;
-
-            awayInput.dataset.field = "away";
-
-            awayInput.value = map.away ?? 0;
-
-
-            awayLabel.appendChild(awayInput);
-
-
-            scores.append(homeLabel, awayLabel);
-
-
-            const statusLabel = document.createElement("label");
-
-            statusLabel.textContent = "Статус карты";
-
-
-            const statusSelect = document.createElement("select");
-
-            statusSelect.dataset.field = "state";
-
-
-            statuses.forEach(status => {
-
-                const option = document.createElement("option");
-
-                option.value = status;
-
-                option.textContent = status;
-
-                statusSelect.appendChild(option);
-
-            });
-
-
-            statusSelect.value = statuses.includes(map.state)
-                ? map.state
-                : "НЕ ВЫБРАНА";
-
-
-            statusLabel.appendChild(statusSelect);
-
-
-            const hint = document.createElement("div");
-
-            hint.className = "hint";
-
-            hint.textContent =
-                i === 3
-                    ? "Запасная карта для серии BO3."
-                    : "Для зачёта победы установи статус ЗАВЕРШЕНА.";
-
-
-            wrapper.append(
-                title,
-                nameLabel,
-                scores,
-                statusLabel,
-                hint
-            );
-
-
-            container.appendChild(wrapper);
-
-        }
-
-    }
-
-
-    /*
-    =====================================
-        ЗАПОЛНЕНИЕ ПАНЕЛИ
-    =====================================
-    */
-
-
-    function fillEditor(data) {
-
-        currentData = data;
-
-
-        $("homeNameInput").value = data.homeName || "";
-
-        $("awayNameInput").value = data.awayName || "";
-
-        $("homeLogoInput").value = data.homeLogo || "";
-
-        $("awayLogoInput").value = data.awayLogo || "";
-
-        $("statusInput").value = data.status || "ОЖИДАНИЕ";
-
-        $("noteInput").value = data.note || "";
-
-
-        // Аватарки.
-
-        $("homeAvatarInput").value = data.homeAvatar || "";
-
-        $("awayAvatarInput").value = data.awayAvatar || "";
-
-
-        setAvatarPreview(
-            "home",
-            data.homeAvatar
-        );
-
-        setAvatarPreview(
-            "away",
-            data.awayAvatar
-        );
-
-
-        $("homeAvatarStatus").textContent =
-            data.homeAvatar ? "Аватарка загружена." : "";
-
-
-        $("awayAvatarStatus").textContent =
-            data.awayAvatar ? "Аватарка загружена." : "";
-
-
-        createPlayerFields(
-            "homePlayers",
-            data.homePlayers
-        );
-
-        createPlayerFields(
-            "awayPlayers",
-            data.awayPlayers
-        );
-
-
-        createMapFields(data.maps);
-
-    }
-
-
-    /*
-    =====================================
-        СБОР ИГРОКОВ
-    =====================================
-    */
-
-
-    function collectPlayers(containerId) {
-
-        return [
-            ...$(containerId).querySelectorAll("[data-player]")
-        ]
-
-        .sort((a, b) =>
-            Number(a.dataset.player) - Number(b.dataset.player)
-        )
-
-        .map(input => input.value.trim());
-
-    }
-
-
-    /*
-    =====================================
-        СБОР КАРТ
-    =====================================
-    */
-
-
-    function collectMaps() {
-
-        return [...$("mapInputs").children].map(wrapper => {
-
-            const getValue = field => {
-
-                return wrapper.querySelector(
-                    `[data-field="${field}"]`
-                ).value;
-
-            };
-
-
-            return {
-
-                name: getValue("name"),
-
-                home: Number(getValue("home")) || 0,
-
-                away: Number(getValue("away")) || 0,
-
-                state: getValue("state")
-
-            };
-
-        });
-
-    }
-
-
-    /*
-    =====================================
-        СБОР ВСЕХ ДАННЫХ
-    =====================================
-    */
-
-
-    function collectData() {
-
-        return {
-
-            homeName: $("homeNameInput").value.trim(),
-
-            awayName: $("awayNameInput").value.trim(),
-
-            homeLogo: $("homeLogoInput").value.trim(),
-
-            awayLogo: $("awayLogoInput").value.trim(),
-
-            homeAvatar: $("homeAvatarInput").value,
-
-            awayAvatar: $("awayAvatarInput").value,
-
-            status: $("statusInput").value,
-
-            note: $("noteInput").value.trim(),
-
-            homePlayers: collectPlayers("homePlayers"),
-
-            awayPlayers: collectPlayers("awayPlayers"),
-
-            maps: collectMaps()
-
-        };
-
-    }
-
-
-    /*
-    =====================================
-        СОХРАНЕНИЕ
-    =====================================
-    */
-
-
-    function save() {
-
-        const data = collectData();
-
-
-        $("saveButton").disabled = true;
-
-        showSaveMessage("Сохранение...");
-
-
-        google.script.run
-
-            .withSuccessHandler(result => {
-
-                $("saveButton").disabled = false;
-
-
-                if (!result || !result.ok) {
-
-                    showSaveMessage(
-                        result?.error || "Ошибка сохранения."
-                    );
-
-                    return;
-
-                }
-
-
-                currentData = result.data;
-
-                fillEditor(currentData);
-
-
-                showSaveMessage(
-                    result.message || "Данные сохранены."
-                );
-
-            })
-
-
-            .withFailureHandler(error => {
-
-                $("saveButton").disabled = false;
-
-                showSaveMessage(
-                    "Ошибка: " + error.message
-                );
-
-            })
-
-
-            .adminSave(adminToken, data);
-
-    }
-
-
-    /*
-    =====================================
-        ОБНОВЛЕНИЕ
-    =====================================
-    */
-
-
-    function reload() {
-
-        $("reloadButton").disabled = true;
-
-        showSaveMessage("Загрузка данных...");
-
-
-        google.script.run
-
-            .withSuccessHandler(result => {
-
-                $("reloadButton").disabled = false;
-
-
-                if (!result || !result.ok) {
-
-                    showSaveMessage(
-                        result?.error || "Ошибка загрузки."
-                    );
-
-                    return;
-
-                }
-
-
-                currentData = result.data;
-
-                fillEditor(currentData);
-
-                showSaveMessage("Данные обновлены.");
-
-            })
-
-
-            .withFailureHandler(error => {
-
-                $("reloadButton").disabled = false;
-
-                showSaveMessage(error.message);
-
-            })
-
-
-            .adminGet(adminToken);
-
-    }
-
-
-    /*
-    =====================================
-        СОБЫТИЯ
-    =====================================
-    */
-
-
-    $("loginButton").addEventListener(
-        "click",
-        login
-    );
-
-
-    $("tokenInput").addEventListener(
-        "keydown",
-        event => {
-
-            if (event.key === "Enter") {
-                login();
+                return;
             }
 
+            const cleanUrl = url.split("?")[0];
+
+            window.location.href = cleanUrl + "?page=admin";
         }
-    );
 
 
-    $("saveButton").addEventListener(
-        "click",
-        save
-    );
+        if (url) {
 
+            openAdmin();
 
-    $("reloadButton").addEventListener(
-        "click",
-        reload
-    );
+        } else {
 
+            message.textContent =
+                "Адрес Google Apps Script пока не настроен.";
 
-    $("uploadHomeAvatar").addEventListener(
-        "click",
-        () => uploadAvatar("home")
-    );
+            button.hidden = false;
 
+            button.onclick = openAdmin;
 
-    $("uploadAwayAvatar").addEventListener(
-        "click",
-        () => uploadAvatar("away")
-    );
+            address.textContent =
+                "Открой config.js и добавь API_URL.";
+        }
 
-
-    $("removeHomeAvatar").addEventListener(
-        "click",
-        () => removeAvatar("home")
-    );
-
-
-    $("removeAwayAvatar").addEventListener(
-        "click",
-        () => removeAvatar("away")
-    );
-
-</script>
+    </script>
 
 </body>
 
