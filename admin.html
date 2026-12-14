@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta name="theme-color" content="#080d20">
+
+    <title>CLAN WAR — ADMIN</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+
+            min-height: 100vh;
+
+            display: grid;
+            place-items: center;
+
+            background: #080d20;
+
+            color: #fff;
+
+            font-family: Arial, sans-serif;
+
+            padding: 20px;
+        }
+
+        .box {
+            width: 100%;
+            max-width: 450px;
+
+            padding: 35px;
+
+            background: #101a35;
+
+            border: 1px solid #293657;
+
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 35px;
+
+            margin-top: 0;
+        }
+
+        h1 span {
+            color: #e52d50;
+        }
+
+        p {
+            color: #8e9ab8;
+
+            line-height: 1.7;
+
+            font-size: 13px;
+        }
+
+        button {
+            width: 100%;
+
+            padding: 15px;
+
+            margin-top: 15px;
+
+            border: none;
+
+            background: #e52d50;
+
+            color: white;
+
+            font-weight: 800;
+
+            cursor: pointer;
+        }
+
+        code {
+            display: block;
+
+            overflow-wrap: anywhere;
+
+            color: #e9a1b0;
+
+            margin-top: 15px;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <div class="box">
+
+        <h1>
+            CLAN <span>WAR</span>
+        </h1>
+
+        <p id="message">
+            Переход в панель администратора...
+        </p>
+
+        <button id="openButton" hidden>
+            ОТКРЫТЬ АДМИН-ПАНЕЛЬ
+        </button>
+
+        <code id="apiAddress"></code>
+
+    </div>
+
+
+    <script src="config.js"></script>
+
+    <script>
+
+        const url = window.APP_CONFIG?.API_URL;
+
+        const message = document.getElementById("message");
+
+        const button = document.getElementById("openButton");
+
+        const address = document.getElementById("apiAddress");
+
+
+        function openAdmin() {
+
+            if (!url) {
+
+                message.textContent =
+                    "Сначала необходимо подключить Google Apps Script в config.js.";
+
+                return;
+            }
+
+            const cleanUrl = url.split("?")[0];
+
+            window.location.href = cleanUrl + "?page=admin";
+        }
+
+
+        if (url) {
+
+            openAdmin();
+
+        } else {
+
+            message.textContent =
+                "Адрес Google Apps Script пока не настроен.";
+
+            button.hidden = false;
+
+            button.onclick = openAdmin;
+
+            address.textContent =
+                "Открой config.js и добавь API_URL.";
+        }
+
+    </script>
+
+</body>
+
+</html>
