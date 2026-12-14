@@ -7,7 +7,7 @@
 
     <title>CLAN WAR — STANDOFF 2</title>
 
-    <link rel="stylesheet" href="/tournament-standoff2/style.css?v=3">
+    <link rel="stylesheet" href="/tournament-standoff2/style.css?v=4">
 </head>
 
 <body>
@@ -34,7 +34,10 @@
     </a>
 </header>
 
+
 <main>
+
+    <!-- HERO -->
 
     <section class="hero">
 
@@ -62,6 +65,9 @@
 
     </section>
 
+
+    <!-- MATCH -->
+
     <section class="match-section" id="match">
 
         <div class="section-head">
@@ -70,23 +76,24 @@
                 <h2>ГЛАВНОЕ ПРОТИВОСТОЯНИЕ</h2>
             </div>
 
-            <span class="live-pill" id="statusBadge">
+            <span class="live-pill skeleton skeleton-pill" id="statusBadge">
                 <i></i>
-                <span id="matchStatus">ОЖИДАНИЕ</span>
+                <span id="matchStatus"></span>
             </span>
         </div>
+
 
         <div class="scoreboard">
 
             <article class="team team-home">
 
-                <div class="team-logo" id="homeLogo">CW</div>
+                <div class="team-logo skeleton skeleton-square" id="homeLogo"></div>
 
                 <div class="team-label">HOME CLAN</div>
 
-                <h3 id="homeName">OUR CLAN</h3>
+                <h3 id="homeName" class="skeleton skeleton-line skeleton-name"></h3>
 
-                <div class="team-score" id="homeScore">0</div>
+                <div class="team-score skeleton skeleton-score" id="homeScore"></div>
 
                 <div class="team-wins-label">
                     MAP WINS
@@ -94,21 +101,27 @@
 
             </article>
 
+
             <div class="versus">
+
                 <span>VS</span>
+
                 <small>BEST OF 3</small>
+
                 <div class="score-dash">—</div>
+
             </div>
+
 
             <article class="team team-away">
 
-                <div class="team-logo" id="awayLogo">?</div>
+                <div class="team-logo skeleton skeleton-square" id="awayLogo"></div>
 
                 <div class="team-label">CHALLENGER</div>
 
-                <h3 id="awayName">ENEMY CLAN</h3>
+                <h3 id="awayName" class="skeleton skeleton-line skeleton-name"></h3>
 
-                <div class="team-score" id="awayScore">0</div>
+                <div class="team-score skeleton skeleton-score" id="awayScore"></div>
 
                 <div class="team-wins-label">
                     MAP WINS
@@ -118,25 +131,68 @@
 
         </div>
 
+
         <div class="match-foot">
-            <span id="matchNote">Матч ещё не начался</span>
-            <span id="updatedAt">Ожидаем данные</span>
+
+            <span id="matchNote" class="skeleton skeleton-line skeleton-note"></span>
+
+            <span id="updatedAt" class="skeleton skeleton-line skeleton-time"></span>
+
         </div>
 
     </section>
 
+
+    <!-- MAPS -->
+
     <section class="maps-section" id="maps">
 
         <div class="section-head">
+
             <div>
                 <div class="eyebrow">MAP VETO & RESULTS</div>
                 <h2>КАРТЫ МАТЧА</h2>
             </div>
 
             <span class="muted">4 MAP POOL</span>
+
         </div>
 
-        <div class="map-grid" id="mapGrid"></div>
+        <div class="map-grid" id="mapGrid">
+
+            <!-- Skeleton 1 -->
+            <article class="map-card">
+                <div class="skeleton skeleton-line skeleton-map-number"></div>
+                <div class="skeleton skeleton-line skeleton-map-name"></div>
+                <div class="skeleton skeleton-line skeleton-map-score"></div>
+                <div class="skeleton skeleton-line skeleton-map-state"></div>
+            </article>
+
+            <!-- Skeleton 2 -->
+            <article class="map-card">
+                <div class="skeleton skeleton-line skeleton-map-number"></div>
+                <div class="skeleton skeleton-line skeleton-map-name"></div>
+                <div class="skeleton skeleton-line skeleton-map-score"></div>
+                <div class="skeleton skeleton-line skeleton-map-state"></div>
+            </article>
+
+            <!-- Skeleton 3 -->
+            <article class="map-card">
+                <div class="skeleton skeleton-line skeleton-map-number"></div>
+                <div class="skeleton skeleton-line skeleton-map-name"></div>
+                <div class="skeleton skeleton-line skeleton-map-score"></div>
+                <div class="skeleton skeleton-line skeleton-map-state"></div>
+            </article>
+
+            <!-- Skeleton 4 -->
+            <article class="map-card">
+                <div class="skeleton skeleton-line skeleton-map-number"></div>
+                <div class="skeleton skeleton-line skeleton-map-name"></div>
+                <div class="skeleton skeleton-line skeleton-map-score"></div>
+                <div class="skeleton skeleton-line skeleton-map-state"></div>
+            </article>
+
+        </div>
 
         <p class="maps-info">
             Четыре карты образуют общий пул.
@@ -146,16 +202,22 @@
 
     </section>
 
+
+    <!-- ROSTERS -->
+
     <section class="rosters-section" id="rosters">
 
         <div class="section-head">
+
             <div>
                 <div class="eyebrow">TEAM LINEUPS</div>
                 <h2>СОСТАВЫ КЛАНОВ</h2>
             </div>
 
             <span class="muted">5 VS 5</span>
+
         </div>
+
 
         <div class="roster-grid">
 
@@ -163,27 +225,67 @@
 
                 <div class="roster-title">
                     <span class="roster-mark">01</span>
-                    <h3 id="homeRosterName">OUR CLAN</h3>
+                    <h3 id="homeRosterName" class="skeleton skeleton-line skeleton-roster-title"></h3>
                 </div>
 
-                <div class="player-list" id="homePlayers"></div>
+                <div class="player-list" id="homePlayers">
+
+                    <div class="player-row">
+                        <span class="skeleton skeleton-line skeleton-player"></span>
+                    </div>
+                    <div class="player-row">
+                        <span class="skeleton skeleton-line skeleton-player"></span>
+                    </div>
+                    <div class="player-row">
+                        <span class="skeleton skeleton-line skeleton-player"></span>
+                    </div>
+                    <div class="player-row">
+                        <span class="skeleton skeleton-line skeleton-player"></span>
+                    </div>
+                    <div class="player-row">
+                        <span class="skeleton skeleton-line skeleton-player"></span>
+                    </div>
+
+                </div>
 
             </article>
+
 
             <article class="roster-card">
 
                 <div class="roster-title">
                     <span class="roster-mark">02</span>
-                    <h3 id="awayRosterName">ENEMY CLAN</h3>
+                    <h3 id="awayRosterName" class="skeleton skeleton-line skeleton-roster-title"></h3>
                 </div>
 
-                <div class="player-list" id="awayPlayers"></div>
+                <div class="player-list" id="awayPlayers">
+
+                    <div class="player-row">
+                        <span class="skeleton skeleton-line skeleton-player"></span>
+                    </div>
+                    <div class="player-row">
+                        <span class="skeleton skeleton-line skeleton-player"></span>
+                    </div>
+                    <div class="player-row">
+                        <span class="skeleton skeleton-line skeleton-player"></span>
+                    </div>
+                    <div class="player-row">
+                        <span class="skeleton skeleton-line skeleton-player"></span>
+                    </div>
+                    <div class="player-row">
+                        <span class="skeleton skeleton-line skeleton-player"></span>
+                    </div>
+
+                </div>
 
             </article>
 
         </div>
 
     </section>
+
+
+    <!-- RULES -->
 
     <section class="rules-section" id="rules">
 
@@ -229,10 +331,15 @@
 
 </main>
 
+
 <footer>
     <span>CLAN WAR <b>·</b> STANDOFF 2</span>
     <span>UNOFFICIAL COMMUNITY MATCH</span>
 </footer>
+
+
+<div class="connection-message" id="connectionMessage" hidden></div>
+
 
 <script src="config.js"></script>
 <script src="app.js"></script>
