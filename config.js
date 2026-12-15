@@ -3,9 +3,8 @@ window.APP_CONFIG = {
 };
 
 /*
- * Статистика карт: адаптивные карточки игроков вместо широкой таблицы.
- * Карта раскрывается на всю ширину сетки, поэтому показатели удобно
- * читать и на компьютере, и на телефоне без горизонтальной прокрутки.
+ * Адаптивная статистика игроков с сохранением
+ * открытых карточек при автоматическом обновлении.
  */
 (function installMapStatistics() {
 
@@ -201,7 +200,9 @@ window.APP_CONFIG = {
 
     function hasAnyStats(stats) {
         return ["home", "away"].some(team => {
-            const players = Array.isArray(stats?.[team]) ? stats[team] : [];
+            const players = Array.isArray(stats?.[team])
+                ? stats[team]
+                : [];
 
             return players.some(player =>
                 ["k", "d", "a", "hs", "score"].some(key =>
@@ -231,18 +232,30 @@ window.APP_CONFIG = {
 
 
     function appendTeamStats(parent, teamStats, fallbackTitle) {
-        const players = Array.isArray(teamStats) ? teamStats : [];
-        const section = createElement("section", "map-stats-team");
+        const players = Array.isArray(teamStats)
+            ? teamStats
+            : [];
+
+        const section = createElement(
+            "section",
+            "map-stats-team"
+        );
 
         const teamName = players.find(player => player?.teamName)?.teamName
             || fallbackTitle;
 
         section.appendChild(
-            createElement("h4", "map-stats-team-title", teamName)
+            createElement(
+                "h4",
+                "map-stats-team-title",
+                teamName
+            )
         );
 
         for (let i = 0; i < 5; i++) {
+
             const player = players[i] || {};
+
             const kills = Math.max(0, Number(player.k) || 0);
             const deaths = Math.max(0, Number(player.d) || 0);
             const assists = Math.max(0, Number(player.a) || 0);
@@ -257,9 +270,19 @@ window.APP_CONFIG = {
                 ? `${(headshots / kills * 100).toFixed(1)}%`
                 : "—";
 
-            const playerCard = createElement("div", "map-stat-player");
-            const playerHead = createElement("div", "map-stat-player-head");
-            const playerName = String(player.name || `Игрок ${i + 1}`);
+            const playerCard = createElement(
+                "div",
+                "map-stat-player"
+            );
+
+            const playerHead = createElement(
+                "div",
+                "map-stat-player-head"
+            );
+
+            const playerName = String(
+                player.name || `Игрок ${i + 1}`
+            );
 
             playerHead.appendChild(
                 createElement(
@@ -270,12 +293,19 @@ window.APP_CONFIG = {
             );
 
             playerHead.appendChild(
-                createElement("span", "map-stat-player-name", playerName)
+                createElement(
+                    "span",
+                    "map-stat-player-name",
+                    playerName
+                )
             );
 
             playerCard.appendChild(playerHead);
 
-            const metrics = createElement("div", "map-stat-metrics");
+            const metrics = createElement(
+                "div",
+                "map-stat-metrics"
+            );
 
             appendMetric(metrics, "K", kills);
             appendMetric(metrics, "D", deaths);
@@ -294,23 +324,51 @@ window.APP_CONFIG = {
 
 
     function renderMapsWithStats(maps) {
+
         const grid = document.getElementById("mapGrid");
+
         if (!grid) return;
+
+
+        /*
+         * ЗАПОМИНАЕМ ОТКРЫТЫЕ КАРТЫ.
+         *
+         * Используем номер карты, а не позицию DOM-элемента.
+         * Благодаря этому состояние не зависит от пересоздания карточек.
+         */
+
+        const openMapNumbers = new Set(
+            [...grid.querySelectorAll(".map-card")]
+                .filter(card =>
+                    card.querySelector(".map-stats-details")?.open
+                )
+                .map(card => card.dataset.index)
+        );
+
+
+        // Перестраиваем карточки с новыми данными.
 
         grid.replaceChildren();
 
+
         const mapList = Array.isArray(maps) ? maps : [];
 
+
         for (let i = 0; i < 4; i++) {
+
             const map = mapList[i];
+
+            const mapNumber = String(i + 1).padStart(2, "0");
+
             const card = createElement("article", "map-card");
 
-            card.dataset.index = String(i + 1).padStart(2, "0");
+            card.dataset.index = mapNumber;
+
 
             const number = createElement(
                 "div",
                 "map-number",
-                `MAP ${String(i + 1).padStart(2, "0")}`
+                `MAP ${mapNumber}`
             );
 
             const name = createElement(
@@ -331,31 +389,77 @@ window.APP_CONFIG = {
                 map?.state || "ОЖИДАНИЕ"
             );
 
+
             card.append(number, name, score, state);
+
 
             const stats = map?.stats || {};
 
+
             if (hasAnyStats(stats)) {
+
                 const details = document.createElement("details");
+
                 details.className = "map-stats-details";
 
-                details.appendChild(
-                    createElement("summary", "", "СТАТИСТИКА ИГРОКОВ")
+
+                const summary = createElement(
+                    "summary",
+                    "",
+                    "СТАТИСТИКА ИГРОКОВ"
                 );
 
-                const teams = createElement("div", "map-stats-teams");
+                details.appendChild(summary);
 
-                appendTeamStats(teams, stats.home, "НАШ КЛАН");
-                appendTeamStats(teams, stats.away, "КЛАН СОПЕРНИКА");
+
+                const teams = createElement(
+                    "div",
+                    "map-stats-teams"
+                );
+
+                appendTeamStats(
+                    teams,
+                    stats.home,
+                    "НАШ КЛАН"
+                );
+
+                appendTeamStats(
+                    teams,
+                    stats.away,
+                    "КЛАН СОПЕРНИКА"
+                );
 
                 details.appendChild(teams);
 
+
                 details.addEventListener("toggle", () => {
-                    card.classList.toggle("stats-expanded", details.open);
+                    card.classList.toggle(
+                        "stats-expanded",
+                        details.open
+                    );
                 });
 
+
+                /*
+                 * ВОССТАНАВЛИВАЕМ СОСТОЯНИЕ.
+                 *
+                 * Если эта карта была открыта перед обновлением,
+                 * новая карточка сразу создаётся раскрытой.
+                 */
+
+                if (openMapNumbers.has(mapNumber)) {
+
+                    details.open = true;
+
+                    card.classList.add("stats-expanded");
+
+                }
+
+
                 card.appendChild(details);
+
             } else {
+
                 card.appendChild(
                     createElement(
                         "div",
@@ -363,21 +467,34 @@ window.APP_CONFIG = {
                         "Статистика игроков пока не опубликована"
                     )
                 );
+
             }
 
+
             grid.appendChild(card);
+
         }
+
     }
 
 
+    /*
+     * Подключаем новый рендер после загрузки app.js.
+     */
+
     document.addEventListener("DOMContentLoaded", function () {
+
         if (typeof window.renderMaps === "function") {
+
             window.renderMaps = renderMapsWithStats;
 
             if (typeof window.loadTournamentData === "function") {
                 window.loadTournamentData();
             }
+
         }
+
     });
 
 })();
+
