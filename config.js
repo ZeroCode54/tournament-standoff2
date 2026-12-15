@@ -3,92 +3,206 @@ window.APP_CONFIG = {
 };
 
 /*
- * Дополнительный рендер статистики по картам.
- * В index.html уже подключён config.js перед app.js, поэтому
- * подмена renderMaps выполняется после загрузки обоих скриптов.
+ * Статистика карт: адаптивные карточки игроков вместо широкой таблицы.
+ * Карта раскрывается на всю ширину сетки, поэтому показатели удобно
+ * читать и на компьютере, и на телефоне без горизонтальной прокрутки.
  */
 (function installMapStatistics() {
 
     const style = document.createElement("style");
+
     style.textContent = `
+        .map-card.stats-expanded {
+            grid-column: 1 / -1;
+            min-height: 0;
+        }
+
         .map-stats-details {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            min-width: 0;
             margin-top: 20px;
             padding-top: 14px;
             border-top: 1px solid #293657;
         }
+
         .map-stats-details summary {
             color: #f1f4ff;
             cursor: pointer;
             font-size: 12px;
             font-weight: 800;
             letter-spacing: 1px;
-            padding: 5px 0;
+            padding: 6px 0;
             user-select: none;
         }
-        .map-stats-details summary::marker { color: #e52d50; }
-        .map-stats-team { margin-top: 15px; min-width: 0; }
+
+        .map-stats-details summary::marker {
+            color: #e52d50;
+        }
+
+        .map-stats-teams {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+            margin-top: 14px;
+            min-width: 0;
+        }
+
+        .map-stats-team {
+            min-width: 0;
+            padding: 14px;
+            background: #0b142b;
+            border: 1px solid #293657;
+        }
+
         .map-stats-team-title {
             color: #aab6d1;
             font-size: 11px;
             font-weight: 800;
             letter-spacing: 1px;
-            margin: 0 0 8px;
+            margin: 0 0 12px;
             overflow-wrap: anywhere;
         }
-        .map-stats-table-wrap { width: 100%; overflow-x: auto; }
-        .map-stats-table {
-            width: 100%;
-            min-width: 620px;
-            border-collapse: collapse;
-            font-size: 11px;
-            font-variant-numeric: tabular-nums;
+
+        .map-stat-player {
+            min-width: 0;
+            margin-top: 9px;
+            padding: 11px;
+            background: #101a35;
+            border: 1px solid #293657;
+            border-left: 2px solid #e52d50;
+        }
+
+        .map-stat-player-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .map-stat-player-number {
+            flex: 0 0 auto;
+            color: #e52d50;
+            font: 600 14px 'Oswald', sans-serif;
+        }
+
+        .map-stat-player-name {
+            flex: 1 1 auto;
+            min-width: 0;
+            color: #f1f4ff;
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.4;
+            overflow-wrap: anywhere;
+        }
+
+        .map-stat-metrics {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 6px;
+            margin-top: 10px;
+            min-width: 0;
+        }
+
+        .map-stat-metric {
+            min-width: 0;
+            padding: 7px 4px 6px;
+            background: #0b142b;
+            border: 1px solid #263555;
             text-align: center;
         }
-        .map-stats-table th,
-        .map-stats-table td {
-            border-bottom: 1px solid #293657;
-            padding: 9px 7px;
-            white-space: nowrap;
-        }
-        .map-stats-table th {
+
+        .map-stat-metric-label {
+            display: block;
             color: #8998b8;
             font-size: 9px;
-            letter-spacing: .7px;
             font-weight: 800;
+            letter-spacing: .5px;
+            line-height: 1.2;
         }
-        .map-stats-table td { color: #e9edfa; }
-        .map-stats-table th:first-child,
-        .map-stats-table td:first-child {
-            text-align: left;
-            min-width: 125px;
-            max-width: 190px;
-            white-space: normal;
+
+        .map-stat-metric-value {
+            display: block;
+            margin-top: 4px;
+            color: #f4f6ff;
+            font: 600 16px 'Oswald', sans-serif;
+            line-height: 1.15;
             overflow-wrap: anywhere;
         }
-        .map-stats-table td:last-child { color: #ff8297; }
+
+        .map-stat-metric.is-score .map-stat-metric-value {
+            color: #ff8297;
+        }
+
+        .map-stat-metric.is-ratio .map-stat-metric-value {
+            color: #a1e5b3;
+        }
+
         .map-stats-empty {
             color: #8e9ab8;
             font-size: 11px;
+            line-height: 1.5;
             margin-top: 16px;
         }
-        @media (max-width: 600px) {
-            .map-stats-details summary { font-size: 11px; }
-            .map-stats-table { min-width: 590px; }
+
+        @media (max-width: 900px) {
+            .map-stats-teams {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 12px;
+            }
+
+            .map-stat-metrics {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 420px) {
+            .map-stats-details summary {
+                font-size: 11px;
+            }
+
+            .map-stats-team {
+                padding: 10px;
+            }
+
+            .map-stat-player {
+                padding: 9px;
+            }
+
+            .map-stat-metric {
+                padding: 6px 3px;
+            }
+
+            .map-stat-metric-value {
+                font-size: 15px;
+            }
         }
     `;
+
     document.head.appendChild(style);
 
 
-    function createCell(tag, value) {
-        const cell = document.createElement(tag);
-        cell.textContent = value;
-        return cell;
+    function createElement(tag, className, text) {
+        const element = document.createElement(tag);
+
+        if (className) {
+            element.className = className;
+        }
+
+        if (text !== undefined && text !== null) {
+            element.textContent = String(text);
+        }
+
+        return element;
     }
 
 
     function hasAnyStats(stats) {
         return ["home", "away"].some(team => {
             const players = Array.isArray(stats?.[team]) ? stats[team] : [];
+
             return players.some(player =>
                 ["k", "d", "a", "hs", "score"].some(key =>
                     Number(player?.[key]) > 0
@@ -98,35 +212,36 @@ window.APP_CONFIG = {
     }
 
 
+    function appendMetric(parent, label, value, extraClass) {
+        const metric = createElement(
+            "div",
+            `map-stat-metric${extraClass ? " " + extraClass : ""}`
+        );
+
+        metric.appendChild(
+            createElement("span", "map-stat-metric-label", label)
+        );
+
+        metric.appendChild(
+            createElement("span", "map-stat-metric-value", value)
+        );
+
+        parent.appendChild(metric);
+    }
+
+
     function appendTeamStats(parent, teamStats, fallbackTitle) {
-
         const players = Array.isArray(teamStats) ? teamStats : [];
-        const section = document.createElement("section");
-        section.className = "map-stats-team";
+        const section = createElement("section", "map-stats-team");
 
-        const title = document.createElement("h4");
-        title.className = "map-stats-team-title";
-        title.textContent = players.find(player => player?.teamName)?.teamName || fallbackTitle;
-        section.appendChild(title);
+        const teamName = players.find(player => player?.teamName)?.teamName
+            || fallbackTitle;
 
-        const scroll = document.createElement("div");
-        scroll.className = "map-stats-table-wrap";
-
-        const table = document.createElement("table");
-        table.className = "map-stats-table";
-
-        const thead = document.createElement("thead");
-        const headerRow = document.createElement("tr");
-        ["ИГРОК", "K", "D", "A", "HS", "SCORE", "K/D", "HS%"].forEach(label => {
-            headerRow.appendChild(createCell("th", label));
-        });
-        thead.appendChild(headerRow);
-        table.appendChild(thead);
-
-        const tbody = document.createElement("tbody");
+        section.appendChild(
+            createElement("h4", "map-stats-team-title", teamName)
+        );
 
         for (let i = 0; i < 5; i++) {
-
             const player = players[i] || {};
             const kills = Math.max(0, Number(player.k) || 0);
             const deaths = Math.max(0, Number(player.d) || 0);
@@ -134,38 +249,51 @@ window.APP_CONFIG = {
             const headshots = Math.max(0, Number(player.hs) || 0);
             const score = Math.max(0, Number(player.score) || 0);
 
-            const row = document.createElement("tr");
-            const playerName = String(player.name || `Игрок ${i + 1}`);
-            row.appendChild(createCell("td", `${String(i + 1).padStart(2, "0")} · ${playerName}`));
-            row.appendChild(createCell("td", String(kills)));
-            row.appendChild(createCell("td", String(deaths)));
-            row.appendChild(createCell("td", String(assists)));
-            row.appendChild(createCell("td", String(headshots)));
-            row.appendChild(createCell("td", String(score)));
-
             const kd = deaths > 0
                 ? (kills / deaths).toFixed(2)
                 : (kills > 0 ? "∞" : "—");
+
             const hsPercent = kills > 0
                 ? `${(headshots / kills * 100).toFixed(1)}%`
                 : "—";
 
-            row.appendChild(createCell("td", kd));
-            row.appendChild(createCell("td", hsPercent));
-            tbody.appendChild(row);
+            const playerCard = createElement("div", "map-stat-player");
+            const playerHead = createElement("div", "map-stat-player-head");
+            const playerName = String(player.name || `Игрок ${i + 1}`);
 
+            playerHead.appendChild(
+                createElement(
+                    "span",
+                    "map-stat-player-number",
+                    String(i + 1).padStart(2, "0")
+                )
+            );
+
+            playerHead.appendChild(
+                createElement("span", "map-stat-player-name", playerName)
+            );
+
+            playerCard.appendChild(playerHead);
+
+            const metrics = createElement("div", "map-stat-metrics");
+
+            appendMetric(metrics, "K", kills);
+            appendMetric(metrics, "D", deaths);
+            appendMetric(metrics, "A", assists);
+            appendMetric(metrics, "HS", headshots);
+            appendMetric(metrics, "SCORE", score, "is-score");
+            appendMetric(metrics, "K/D", kd, "is-ratio");
+            appendMetric(metrics, "HS%", hsPercent, "is-ratio");
+
+            playerCard.appendChild(metrics);
+            section.appendChild(playerCard);
         }
 
-        table.appendChild(tbody);
-        scroll.appendChild(table);
-        section.appendChild(scroll);
         parent.appendChild(section);
-
     }
 
 
     function renderMapsWithStats(maps) {
-
         const grid = document.getElementById("mapGrid");
         if (!grid) return;
 
@@ -174,73 +302,82 @@ window.APP_CONFIG = {
         const mapList = Array.isArray(maps) ? maps : [];
 
         for (let i = 0; i < 4; i++) {
-
             const map = mapList[i];
-            const card = document.createElement("article");
-            card.className = "map-card";
+            const card = createElement("article", "map-card");
+
             card.dataset.index = String(i + 1).padStart(2, "0");
 
-            const number = createCell("div", `MAP ${String(i + 1).padStart(2, "0")}`);
-            number.className = "map-number";
-
-            const name = createCell("div", map?.name || "Карта не назначена");
-            name.className = "map-name";
-
-            const score = createCell(
+            const number = createElement(
                 "div",
+                "map-number",
+                `MAP ${String(i + 1).padStart(2, "0")}`
+            );
+
+            const name = createElement(
+                "div",
+                "map-name",
+                map?.name || "Карта не назначена"
+            );
+
+            const score = createElement(
+                "div",
+                "map-score",
                 map ? `${map.home ?? 0} : ${map.away ?? 0}` : "— : —"
             );
-            score.className = "map-score";
 
-            const state = createCell("div", map?.state || "ОЖИДАНИЕ");
-            state.className = "map-state";
+            const state = createElement(
+                "div",
+                "map-state",
+                map?.state || "ОЖИДАНИЕ"
+            );
 
             card.append(number, name, score, state);
 
             const stats = map?.stats || {};
 
             if (hasAnyStats(stats)) {
-
                 const details = document.createElement("details");
                 details.className = "map-stats-details";
 
-                const summary = createCell("summary", "СТАТИСТИКА ИГРОКОВ");
-                details.appendChild(summary);
+                details.appendChild(
+                    createElement("summary", "", "СТАТИСТИКА ИГРОКОВ")
+                );
 
-                appendTeamStats(details, stats.home, "НАШ КЛАН");
-                appendTeamStats(details, stats.away, "КЛАН СОПЕРНИКА");
+                const teams = createElement("div", "map-stats-teams");
+
+                appendTeamStats(teams, stats.home, "НАШ КЛАН");
+                appendTeamStats(teams, stats.away, "КЛАН СОПЕРНИКА");
+
+                details.appendChild(teams);
+
+                details.addEventListener("toggle", () => {
+                    card.classList.toggle("stats-expanded", details.open);
+                });
 
                 card.appendChild(details);
-
             } else {
-
-                const empty = createCell("div", "Статистика игроков пока не опубликована");
-                empty.className = "map-stats-empty";
-                card.appendChild(empty);
-
+                card.appendChild(
+                    createElement(
+                        "div",
+                        "map-stats-empty",
+                        "Статистика игроков пока не опубликована"
+                    )
+                );
             }
 
             grid.appendChild(card);
-
         }
-
     }
 
 
     document.addEventListener("DOMContentLoaded", function () {
-
         if (typeof window.renderMaps === "function") {
-
             window.renderMaps = renderMapsWithStats;
 
-            // Повторно запрашиваем состояние, чтобы применить новый рендер
-            // даже если первый JSONP-ответ пришёл до DOMContentLoaded.
             if (typeof window.loadTournamentData === "function") {
                 window.loadTournamentData();
             }
-
         }
-
     });
 
 })();
