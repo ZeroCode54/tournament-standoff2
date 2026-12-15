@@ -1,0 +1,105 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root{--bg:#080d20;--panel:#101a35;--panel2:#0b142b;--red:#e52d50;--text:#f4f6ff;--muted:#a4afca;--line:#253252;--green:#73e0aa;--yellow:#f0c36b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:95px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Inter',Arial,sans-serif;font-size:15px;background-image:radial-gradient(ellipse at 75% 0%,#17264a66,transparent 42%)}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+.topbar{min-height:78px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:22px;padding:0 max(calc((100% - 1220px)/2),4%);position:sticky;top:0;background:#080d20ed;backdrop-filter:blur(12px);z-index:20}
+.brand{display:flex;align-items:center;gap:12px;flex-shrink:0;font-size:15px;font-weight:900;letter-spacing:1px}
+.brand-mark{display:grid;place-items:center;width:44px;height:44px;background:var(--red);font:700 24px 'Oswald',sans-serif;transform:skew(-7deg)}
+.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:2px;margin-top:4px}
+.main-nav{display:flex;align-items:center;gap:25px;color:#b9c3dc;font-size:12px;font-weight:800;letter-spacing:.8px;text-transform:uppercase}
+.main-nav a:hover,.text-link:hover{color:var(--red)}
+.admin-link{font-size:11px;font-weight:900;letter-spacing:1px;border:1px solid #445171;padding:12px 15px;white-space:nowrap;flex-shrink:0}
+.admin-link:hover{background:var(--red);border-color:var(--red)}
+.page-shell{max-width:1220px;margin:auto;padding:0 24px}
+.hero{min-height:480px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:30px;padding:82px 0 64px;overflow:hidden}
+.eyebrow{font-size:11px;letter-spacing:2px;color:#b6c1dc;font-weight:900}
+.eyebrow i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-right:9px;box-shadow:0 0 12px var(--red)}
+.hero h1{font:700 clamp(66px,10vw,112px)/.86 'Oswald',sans-serif;letter-spacing:-2px;margin:24px 0}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero p{max-width:530px;color:var(--muted);font-size:16px;line-height:1.8}
+.hero-actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:30px}
+.primary-btn,.ghost-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 19px;font-size:11px;font-weight:900;letter-spacing:1px;transition:.2s}
+.primary-btn{background:var(--red);border:1px solid var(--red)}.primary-btn:hover{filter:brightness(1.13);transform:translateY(-2px)}
+.ghost-btn{border:1px solid #445171;color:#c5cee3}.ghost-btn:hover{border-color:var(--red);color:white}
+.hero-art{position:relative;min-height:370px;display:grid;place-items:center;overflow:hidden}
+.hero-art:before{content:'';position:absolute;width:330px;height:330px;border-radius:50%;background:radial-gradient(circle,#e52d5030 0%,#e52d5009 48%,transparent 70%)}
+.hero-art-ring{position:absolute;border:1px solid #e52d5055;border-radius:50%;transform:rotate(-27deg)}
+.ring-one{width:320px;height:320px}.ring-two{width:420px;height:180px;border-color:#7892cb4d;transform:rotate(38deg)}
+.hero-art-label{position:relative;font:700 190px/.8 'Oswald',sans-serif;letter-spacing:-12px;color:#ffffff0b;-webkit-text-stroke:1px #e52d5077}
+.hero-art-caption{position:absolute;right:5%;bottom:36px;font:700 19px/1.1 'Oswald',sans-serif;letter-spacing:3px;color:#d9e0f2;text-align:right}
+.platform-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 70px}
+.metric-card{background:var(--panel);border:1px solid var(--line);padding:17px 19px;min-width:0}
+.metric-card span{display:block;font-size:10px;font-weight:900;letter-spacing:1.5px;color:var(--muted)}
+.metric-card strong{display:block;font:600 36px/1 'Oswald',sans-serif;margin:11px 0 5px}
+.metric-card small{color:#7383a7;font-size:11px}
+.content-section{margin:0 0 72px}
+.section-heading{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.section-heading h2{font:600 clamp(28px,4vw,39px)/1 'Oswald',sans-serif;letter-spacing:.3px;margin:9px 0 0}
+.text-link{font-size:10px;font-weight:900;letter-spacing:1px;color:#b9c3dc;white-space:nowrap}
+.tournament-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.tournament-card{position:relative;display:flex;flex-direction:column;min-width:0;background:linear-gradient(145deg,#14213f,#0e1730 68%);border:1px solid #2c3b5f;padding:20px;overflow:hidden;min-height:255px;transition:.2s}
+.tournament-card:hover{border-color:#e52d50;transform:translateY(-3px)}
+.tournament-card:after{content:'S2';position:absolute;right:8px;top:30px;color:#ffffff08;font:700 100px/.8 'Oswald',sans-serif;pointer-events:none}
+.tournament-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:1}
+.status-pill{display:inline-flex;align-items:center;gap:7px;font-size:9px;font-weight:900;letter-spacing:.8px;padding:6px 8px;background:#1a2b4d;color:#c6d3ee}
+.status-pill:before{content:'';width:6px;height:6px;border-radius:50%;background:#8797ba}
+.status-pill.registration:before{background:var(--green)}.status-pill.live:before{background:var(--red);box-shadow:0 0 9px var(--red)}.status-pill.completed:before{background:#8797ba}
+.format-pill{font-size:9px;letter-spacing:.7px;color:#aab8d5;font-weight:900}
+.tournament-card h3{position:relative;z-index:1;font:600 26px/1.05 'Oswald',sans-serif;margin:25px 0 10px;overflow-wrap:anywhere}
+.tournament-card .description{position:relative;z-index:1;color:var(--muted);font-size:12px;line-height:1.6;min-height:38px}
+.tournament-meta{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px;margin-top:17px;color:#9eaccb;font-size:10px;font-weight:700}
+.tournament-meta span{padding:7px 8px;background:#0a142a;border:1px solid #263555}
+.tournament-card-action{position:relative;z-index:1;margin-top:auto;padding-top:20px;display:flex;align-items:center;justify-content:space-between;font-size:10px;font-weight:900;letter-spacing:.8px;color:#fff}
+.tournament-card-action b{color:var(--red);font-size:17px}
+.empty-state{padding:26px;text-align:center;background:var(--panel);border:1px dashed #344365;color:var(--muted);font-size:13px;line-height:1.6}
+.skeleton-card{height:255px;background:linear-gradient(100deg,#101a35 25%,#17264a 40%,#101a35 55%);background-size:200% 100%;animation:shimmer 1.4s infinite;border:1px solid var(--line)}
+@keyframes shimmer{to{background-position:-200% 0}}
+.table-wrap{width:100%;overflow-x:auto;border:1px solid var(--line);background:var(--panel)}
+.data-table{width:100%;border-collapse:collapse;min-width:650px;font-size:12px;text-align:left;font-variant-numeric:tabular-nums}
+.data-table th{padding:13px 15px;background:#14213f;color:#9eaccb;font-size:9px;letter-spacing:1px;font-weight:900;white-space:nowrap}
+.data-table td{padding:13px 15px;border-top:1px solid var(--line);color:#e5eaf7;white-space:nowrap}
+.data-table tbody tr:hover{background:#172440}
+.rank-number{color:var(--red);font:600 17px 'Oswald',sans-serif}
+.player-link,.team-link{font-weight:800}.player-link:hover,.team-link:hover{color:var(--red)}
+.team-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.team-card{background:var(--panel);border:1px solid var(--line);padding:16px;min-width:0;transition:.2s}
+.team-card:hover{border-color:var(--red)}
+.team-card-head{display:flex;align-items:center;gap:12px;min-width:0}
+.team-logo{width:48px;height:48px;display:grid;place-items:center;flex:0 0 auto;background:#182747;border:1px solid #35466d;color:#fff;font:600 20px 'Oswald',sans-serif;overflow:hidden}
+.team-logo img{width:100%;height:100%;object-fit:cover}
+.team-card-title{min-width:0}.team-card-title b{display:block;font-size:13px;overflow-wrap:anywhere}.team-card-title small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.team-card-meta{font-size:10px;color:#8594b5;margin-top:12px}
+.detail-hero{background:linear-gradient(120deg,#172748,#0c142a);border:1px solid #293a5f;padding:28px;margin:25px 0 30px}
+.detail-hero h1{font:600 clamp(35px,6vw,58px)/1 'Oswald',sans-serif;margin:12px 0;overflow-wrap:anywhere}
+.detail-hero p{color:var(--muted);font-size:13px;line-height:1.7;max-width:760px}
+.detail-meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}.detail-meta span{font-size:10px;font-weight:900;letter-spacing:.6px;padding:8px 10px;background:#0a142a;border:1px solid #304164;color:#c1cde4}
+.bracket-section{margin:28px 0}.bracket-section h3{font:600 22px 'Oswald',sans-serif;margin-bottom:14px}
+.bracket-rounds{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:12px;align-items:start}
+.bracket-round{background:#0d1730;border:1px solid var(--line);padding:13px;min-width:0}
+.bracket-round h4{font-size:10px;letter-spacing:1px;color:#9eaccb;margin:0 0 10px}
+.bracket-match{background:var(--panel);border:1px solid #2d3d60;padding:11px;margin-top:8px}
+.bracket-match-top{display:flex;justify-content:space-between;gap:8px;color:#8292b4;font-size:9px;margin-bottom:8px}
+.bracket-team{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid #253252;font-size:11px;min-width:0}
+.bracket-team b{overflow-wrap:anywhere}.bracket-team.winner b{color:var(--green)}
+.bracket-score{font:600 15px 'Oswald',sans-serif;white-space:nowrap}
+.profile-grid{display:grid;grid-template-columns:minmax(0,1fr) 2fr;gap:15px;margin-bottom:32px}
+.profile-card{background:var(--panel);border:1px solid var(--line);padding:20px;min-width:0}
+.profile-avatar{width:86px;height:86px;background:#1b2b4d;border:1px solid #3b4e75;display:grid;place-items:center;color:#fff;font:600 32px 'Oswald',sans-serif;overflow:hidden;margin-bottom:16px}
+.profile-avatar img{width:100%;height:100%;object-fit:cover}
+.profile-card h2{font:600 32px 'Oswald',sans-serif;margin:0 0 8px;overflow-wrap:anywhere}
+.profile-subtitle{color:var(--muted);font-size:12px}
+.profile-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.profile-kpi{padding:13px;background:#0b142b;border:1px solid #263555}.profile-kpi span{display:block;color:#8796b7;font-size:9px;font-weight:900;letter-spacing:.7px}.profile-kpi b{display:block;font:600 25px 'Oswald',sans-serif;margin-top:7px}
+.search-box{max-width:360px;width:100%;padding:12px 14px;background:#0b142b;border:1px solid #35466b;color:white;outline:none}
+.search-box:focus{border-color:var(--red)}
+.footer{border-top:1px solid var(--line);padding:26px 0 34px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;color:#7483a5;font-size:9px;font-weight:800;letter-spacing:1px}
+.footer-brand{color:#fff;font-size:13px}.footer-brand b{color:var(--red)}.footer a{color:#b6c1dc}
+.connection-message{padding:14px 16px;margin:0 0 20px;border:1px solid #643047;background:#2c1425;color:#ffb1c0;font-size:12px;line-height:1.6}
+.back-link{display:inline-block;color:#aab8d5;font-size:10px;font-weight:900;letter-spacing:1px;margin:20px 0}.back-link:hover{color:var(--red)}
+@media(max-width:900px){.main-nav{gap:13px;font-size:10px}.hero{grid-template-columns:1fr .75fr}.tournament-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-grid{grid-template-columns:1fr}}
+@media(max-width:650px){.topbar{padding:11px 14px;min-height:0;flex-wrap:wrap;gap:10px}.brand{font-size:13px}.brand-mark{width:38px;height:38px;font-size:21px}.main-nav{order:3;width:100%;overflow-x:auto;justify-content:flex-start;padding:8px 0 2px;gap:19px}.admin-link{margin-left:auto;padding:10px 12px}.page-shell{padding:0 15px}.hero{min-height:0;grid-template-columns:1fr;padding:60px 0 45px}.hero-art{display:none}.hero h1{font-size:72px}.hero p{font-size:14px}.platform-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:52px}.metric-card{padding:13px}.metric-card strong{font-size:30px}.content-section{margin-bottom:52px}.section-heading{align-items:flex-start;flex-direction:column}.section-heading h2{font-size:31px}.tournament-grid{grid-template-columns:1fr}.team-grid{grid-template-columns:1fr}.detail-hero{padding:19px}.profile-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.footer{font-size:8px}}
